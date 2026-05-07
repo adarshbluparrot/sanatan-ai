@@ -44,10 +44,8 @@ export default function DharmaSection() {
         {/* ── First Shloka ─────────────────────────────────────── */}
         <div
           ref={shloka1Ref}
-          className="reveal relative border border-gold/20 bg-gradient-to-r from-maroon-dim to-transparent p-10 md:p-16 text-center mb-24"
+          className="reveal relative bg-gradient-to-r from-maroon-dim to-transparent p-10 md:p-16 text-center mb-24"
         >
-          <span className="absolute top-3 left-3  text-gold/25 text-sm select-none">✦</span>
-          <span className="absolute top-3 right-3 text-gold/25 text-sm select-none">✦</span>
           <p className="font-display text-4xl md:text-5xl text-maroon mb-5 leading-snug">{t('shloka')}</p>
           <div className="w-16 h-px bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mb-5" />
           <p className="muted-text font-sans italic">{t('slokaMeaning')}</p>
@@ -67,24 +65,20 @@ export default function DharmaSection() {
             {textKeys.map((key, i) => (
               <div
                 key={key}
-                className="group border border-gold/18 bg-surface p-6 hover:border-gold/50 hover:shadow-glass-hover transition-all duration-300 flex gap-4"
+                className="group border border-gold/18 bg-surface p-6 hover:border-gold/50 hover:shadow-glass-hover transition-all duration-300"
                 style={{ transitionDelay: `${i * 0.06}s` }}
               >
-                {/* Icon */}
-                <div className="text-2xl flex-shrink-0 mt-0.5">{t(`texts.${key}.icon`)}</div>
-                <div>
-                  <div className="flex items-baseline gap-2 mb-1.5">
-                    <h4 className="font-display text-xl text-espresso group-hover:text-maroon transition-colors duration-300" style={{ fontWeight: 600 }}>
-                      {t(`texts.${key}.name`)}
-                    </h4>
-                  </div>
-                  <span className="font-sans text-[0.65rem] uppercase tracking-widest text-gold/70 block mb-2">
-                    {t(`texts.${key}.period`)}
-                  </span>
-                  <p className="font-sans text-[0.83rem] text-brown-500 leading-relaxed">
-                    {t(`texts.${key}.desc`)}
-                  </p>
+                <div className="flex items-baseline gap-2 mb-1.5">
+                  <h4 className="font-display text-xl text-espresso group-hover:text-maroon transition-colors duration-300" style={{ fontWeight: 600 }}>
+                    {t(`texts.${key}.name`)}
+                  </h4>
                 </div>
+                <span className="font-sans text-[0.65rem] uppercase tracking-widest text-gold/70 block mb-2">
+                  {t(`texts.${key}.period`)}
+                </span>
+                <p className="font-sans text-[0.83rem] text-brown-500 leading-relaxed">
+                  {t(`texts.${key}.desc`)}
+                </p>
               </div>
             ))}
           </div>

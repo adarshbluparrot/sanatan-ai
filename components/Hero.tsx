@@ -2,7 +2,7 @@
 
 import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
-import VoiceOrb from './VoiceOrb';
+import Image from 'next/image';
 
 const stats = [
   { value: '5000+', label: 'Years of Wisdom' },
@@ -10,16 +10,16 @@ const stats = [
   { value: '6',     label: 'AI Guides' },
 ] as const;
 
-const tags = [
-  { icon: '🎙', text: 'Voice-First Intelligence' },
-  { icon: '✦',  text: 'Zero Hallucination' },
-  { icon: '📜', text: 'Ancient Wisdom, Modern Form' },
+const features = [
+  { icon: '🎙', text: 'Voice-First' },
+  { icon: '📜', text: 'Vedic Scripture' },
+  { icon: '✦',  text: 'Dharmic Intelligence' },
+  { icon: '🪔', text: 'Ancient Wisdom' },
 ] as const;
 
 export default function Hero() {
   const t = useTranslations('Hero');
-  const [step, setStep]         = useState(0);
-  const [orbActive, setOrbActive] = useState(false);
+  const [step, setStep] = useState(0);
 
   useEffect(() => {
     const timers = [
@@ -43,41 +43,81 @@ export default function Hero() {
       className="relative min-h-screen flex flex-col text-center px-6 pt-28 overflow-hidden"
       style={{
         background: `
-          radial-gradient(ellipse 90% 55% at 50% -5%, rgba(197,155,39,0.13) 0%, transparent 60%),
-          radial-gradient(ellipse 60% 40% at 80% 80%, rgba(139,26,26,0.06) 0%, transparent 55%),
-          radial-gradient(ellipse 60% 40% at 20% 90%, rgba(228,91,26,0.05) 0%, transparent 55%),
+          radial-gradient(ellipse 90% 55% at 50% -5%, rgba(197,155,39,0.15) 0%, transparent 60%),
+          radial-gradient(ellipse 60% 40% at 80% 80%, rgba(139,26,26,0.08) 0%, transparent 55%),
+          radial-gradient(ellipse 60% 40% at 20% 90%, rgba(228,91,26,0.06) 0%, transparent 55%),
           #FDFBF7
         `,
       }}
     >
 
-      {/* ── Background: faint mandala / geometry ─────────────── */}
+      {/* ── OM image watermark ────────────────────────────── */}
+      <div
+        aria-hidden
+        className="absolute inset-0 flex items-center justify-center pointer-events-none select-none"
+        style={{ zIndex: 0 }}
+      >
+        <div style={{ width: 'clamp(320px, 55vw, 680px)', opacity: 0.06, position: 'relative', aspectRatio: '1' }}>
+          <Image
+            src="/om.png"
+            alt=""
+            fill
+            className="object-contain"
+            priority
+          />
+        </div>
+      </div>
+
+      {/* ── Background geometry ───────────────────────────── */}
       <svg
         aria-hidden
         className="absolute inset-0 w-full h-full pointer-events-none select-none"
         xmlns="http://www.w3.org/2000/svg"
         preserveAspectRatio="xMidYMid slice"
       >
-        {/* Concentric rings centred at top */}
-        {[340, 480, 620, 760, 900].map((r, i) => (
+        {[340, 500, 660, 820, 980].map((r, i) => (
           <circle
             key={r}
-            cx="50%" cy="0"
+            cx="50%" cy="50%"
             r={r}
             fill="none"
-            stroke="rgba(197,155,39,0.07)"
+            stroke="rgba(197,155,39,0.06)"
             strokeWidth="1"
             style={{ opacity: 1 - i * 0.15 }}
           />
         ))}
-        {/* Subtle cross-hair lines through centre */}
-        <line x1="50%" y1="0" x2="50%" y2="100%" stroke="rgba(197,155,39,0.04)" strokeWidth="1" />
-        <line x1="0" y1="40%" x2="100%" y2="40%" stroke="rgba(197,155,39,0.04)" strokeWidth="1" />
-        {/* Corner ornament — top left */}
-        <path d="M 0 120 L 60 120 M 0 120 L 0 180" stroke="rgba(197,155,39,0.18)" strokeWidth="1.5" fill="none" />
-        {/* Corner ornament — top right */}
-        <path d="M 100% 120 L calc(100% - 60px) 120 M 100% 120 L 100% 180" stroke="rgba(197,155,39,0.18)" strokeWidth="1.5" fill="none" />
+        {/* Diagonal lines */}
+        <line x1="0" y1="0" x2="100%" y2="100%" stroke="rgba(197,155,39,0.03)" strokeWidth="1" />
+        <line x1="100%" y1="0" x2="0" y2="100%" stroke="rgba(197,155,39,0.03)" strokeWidth="1" />
+        {/* Corner ornaments */}
+        <path d="M 0 120 L 60 120 M 0 120 L 0 180" stroke="rgba(197,155,39,0.22)" strokeWidth="1.5" fill="none" />
+        <path d="M 100% 120 L calc(100% - 60px) 120 M 100% 120 L 100% 180" stroke="rgba(197,155,39,0.22)" strokeWidth="1.5" fill="none" />
+        <path d="M 0 calc(100% - 80px) L 60 calc(100% - 80px) M 0 calc(100% - 80px) L 0 calc(100% - 140px)" stroke="rgba(197,155,39,0.12)" strokeWidth="1" fill="none" />
+        <path d="M 100% calc(100% - 80px) L calc(100% - 60px) calc(100% - 80px) M 100% calc(100% - 80px) L 100% calc(100% - 140px)" stroke="rgba(197,155,39,0.12)" strokeWidth="1" fill="none" />
       </svg>
+
+      {/* ── Floating Sanskrit letters ──────────────────────── */}
+      {[
+        { char: 'धर्म', top: '18%', left: '6%',  size: '1.1rem', opacity: 0.12, delay: '0s'    },
+        { char: 'सत्य', top: '30%', right: '5%', size: '1rem',   opacity: 0.10, delay: '0.5s'  },
+        { char: 'ज्ञान', top: '62%', left: '4%',  size: '1rem',   opacity: 0.10, delay: '1s'    },
+        { char: 'शांति', top: '72%', right: '6%', size: '1rem',   opacity: 0.09, delay: '1.5s'  },
+        { char: '✦',   top: '20%', right: '12%', size: '1.2rem', opacity: 0.18, delay: '0.3s'  },
+        { char: '✦',   top: '75%', left: '10%',  size: '0.9rem', opacity: 0.15, delay: '0.8s'  },
+      ].map((f, i) => (
+        <div
+          key={i}
+          aria-hidden
+          className="absolute pointer-events-none select-none font-display font-bold text-maroon hidden md:block"
+          style={{
+            top: f.top, left: (f as any).left, right: (f as any).right,
+            fontSize: f.size, opacity: f.opacity,
+            animation: `pulse 4s ease-in-out ${f.delay} infinite`,
+          }}
+        >
+          {f.char}
+        </div>
+      ))}
 
       {/* Floating dot clusters */}
       <div className="absolute bottom-24 left-10 flex gap-2.5 pointer-events-none opacity-30">
@@ -92,13 +132,19 @@ export default function Hero() {
             style={{ width:'4px', height:'4px', animation:`pulse 3.5s ease-in-out ${i*0.35}s infinite` }} />
         ))}
       </div>
-      {/* Side accent lines */}
-      <div className="absolute left-0 top-1/3 h-32 w-px bg-gradient-to-b from-transparent via-gold/20 to-transparent pointer-events-none" />
-      <div className="absolute right-0 top-1/3 h-32 w-px bg-gradient-to-b from-transparent via-gold/20 to-transparent pointer-events-none" />
 
       {/* ── Content ──────────────────────────────────────────── */}
-      <div className="relative z-10 flex-1 flex flex-col items-center justify-center w-full max-w-5xl mx-auto gap-0">
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-center w-full max-w-5xl mx-auto">
 
+        {/* Badge */}
+        <div className={`${cls(1)} mb-6`}>
+          <span
+            className="inline-flex items-center gap-2 font-sans text-[0.68rem] uppercase tracking-[0.25em] text-maroon/80 border border-maroon/20 px-4 py-2 bg-maroon/[0.04]"
+          >
+            <span className="text-gold">ॐ</span>
+            {t('badge')}
+          </span>
+        </div>
 
         {/* Main title */}
         <div className={`${cls(2)} w-full`}>
@@ -112,14 +158,14 @@ export default function Hero() {
             <span
               className="block font-display italic font-bold leading-[0.95] mt-1"
               style={{
-                fontSize: 'clamp(4rem, 11vw, 9.5rem)',
+                fontSize: 'clamp(3rem, 8vw, 8rem)',
                 background: 'linear-gradient(135deg, #6B1010 0%, #C0393A 30%, #8B1A1A 60%, #5C1010 100%)',
                 WebkitBackgroundClip: 'text',
                 WebkitTextFillColor: 'transparent',
                 backgroundClip: 'text',
               }}
             >
-              Sanatan AI
+              Om Sanatan AI
             </span>
           </h1>
         </div>
@@ -139,27 +185,46 @@ export default function Hero() {
           {t('subtitle')}
         </p>
 
-        {/* Voice Orb */}
-        <div className={`${cls(4)} mt-12 mb-2`}>
-          <VoiceOrb onActiveChange={setOrbActive} />
+        {/* Feature pills */}
+        <div className={`${cls(4)} flex flex-wrap items-center justify-center gap-3 mt-8`}>
+          {features.map(({ icon, text }) => (
+            <span
+              key={text}
+              className="inline-flex items-center gap-1.5 font-sans text-[0.7rem] uppercase tracking-[0.18em] text-brown-500 border border-gold/25 px-3.5 py-2 bg-white/60"
+            >
+              <span>{icon}</span>
+              {text}
+            </span>
+          ))}
         </div>
 
-        {/* Stats strip — hidden while orb is active */}
-        <div
-          className={`${cls(5)} w-full max-w-2xl mt-10 transition-opacity duration-500 ${orbActive ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
-        >
-          {/* Thin rule */}
-          <div className="w-full h-px bg-gradient-to-r from-transparent via-gold/25 to-transparent mb-6" />
+        {/* CTA button */}
+        <div className={`${cls(5)} mt-8`}>
+          <button
+            onClick={() => document.getElementById('dharma')?.scrollIntoView({ behavior: 'smooth' })}
+            className="group relative overflow-hidden font-sans text-xs uppercase tracking-[0.25em] px-10 py-4 text-white transition-all duration-300"
+            style={{ background: 'linear-gradient(135deg, #8B1A1A, #C0393A)' }}
+          >
+            <span className="absolute inset-0 bg-gold translate-y-[100%] group-hover:translate-y-0 transition-transform duration-300 ease-in-out z-0" />
+            <span className="relative z-10 group-hover:text-espresso transition-colors duration-300">
+              Explore Dharma →
+            </span>
+          </button>
+        </div>
+
+        {/* Stats strip */}
+        <div className={`${cls(6)} w-full max-w-2xl mt-12`}>
+          <div className="w-full h-px bg-gradient-to-r from-transparent via-gold/25 to-transparent mb-8" />
           <div className="grid grid-cols-3 gap-4">
             {stats.map(({ value, label }) => (
-              <div key={label} className="flex flex-col items-center gap-1">
+              <div key={label} className="flex flex-col items-center gap-1.5">
                 <span
                   className="font-display text-maroon leading-none"
-                  style={{ fontSize: 'clamp(1.4rem, 3vw, 2rem)', fontWeight: 700 }}
+                  style={{ fontSize: 'clamp(2.8rem, 6vw, 5rem)', fontWeight: 700 }}
                 >
                   {value}
                 </span>
-                <span className="font-sans text-[0.62rem] uppercase tracking-[0.2em] text-brown-400">
+                <span className="font-sans text-[0.75rem] uppercase tracking-[0.2em] text-brown-400">
                   {label}
                 </span>
               </div>
@@ -167,25 +232,6 @@ export default function Hero() {
           </div>
         </div>
 
-      </div>
-
-      {/* ── Scroll indicator ─────────────────────────────────── */}
-      <div
-        className={`${cls(7)} relative z-10 flex flex-col items-center gap-2.5 pb-10 pt-6
-          transition-opacity duration-300 ${orbActive ? 'opacity-0 pointer-events-none' : 'opacity-100'}`}
-      >
-        <span className="font-sans text-[0.58rem] uppercase tracking-[0.38em] text-brown-400">
-          {t('scroll')}
-        </span>
-        <svg width="14" height="22" viewBox="0 0 14 22" fill="none" className="animate-bounce">
-          <path
-            d="M7 1 L7 18 M1 12 L7 18 L13 12"
-            stroke="rgba(197,155,39,0.5)"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-          />
-        </svg>
       </div>
 
     </section>

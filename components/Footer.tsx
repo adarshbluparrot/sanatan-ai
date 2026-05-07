@@ -48,9 +48,9 @@ export default function Footer() {
             <Image
               src="/logo.png"
               alt="Sanatan AI"
-              width={72}
-              height={72}
-              className="rounded-full"
+              width={120}
+            height={120}
+              className=""
               style={{ opacity: 0.92 }}
             />
             <div>
@@ -190,6 +190,10 @@ export default function Footer() {
         <div style={{ maxWidth: '1200px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap' as const, gap: '0.5rem' }}>
           <p style={{ color: MUTED, fontSize: '0.65rem', letterSpacing: '0.12em', margin: 0 }}>
             {t('copyright')}
+          </p>
+          <p style={{ color: MUTED, fontSize: '0.65rem', letterSpacing: '0.12em', margin: 0 }}>
+            Designed &amp; Developed by{' '}
+            <span style={{ color: GOLD, fontWeight: 600 }}>Blu Parrot</span>
           </p>
           <p style={{ color: MUTED, fontSize: '0.65rem', letterSpacing: '0.12em', margin: 0 }}>
             Privacy Policy · Terms of Use

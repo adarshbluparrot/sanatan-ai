@@ -6,7 +6,7 @@ import { useReveal } from '@/hooks/useReveal';
 export default function NewsEvents() {
   const t = useTranslations('NewsEvents');
   const newsKeys  = ['n1', 'n2', 'n3'] as const;
-  const eventKeys = ['e1', 'e2', 'e3'] as const;
+  const eventKeys = ['e1', 'e2'] as const;
   const headerRef = useReveal();
   const newsRef   = useReveal(0.1);
   const eventRef  = useReveal(0.1);

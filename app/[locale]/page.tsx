@@ -16,7 +16,6 @@ export default function HomePage() {
     <main className="min-h-screen bg-bg">
       <NavBar />
       <Hero />
-      <SectionDivider symbol="ॐ" />
       <DharmaSection />
       <SectionDivider />
       <AvatarGrid />

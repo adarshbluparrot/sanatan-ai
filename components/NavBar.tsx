@@ -33,14 +33,14 @@ export default function NavBar() {
         scrolled ? 'bg-bg/80 backdrop-blur-xl border-gold/20 shadow-glass' : 'bg-transparent border-transparent'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div className="max-w-7xl mx-auto px-6 py-1 flex items-center justify-between">
         <button onClick={() => scrollTo('hero')} className="flex items-center cursor-pointer bg-transparent border-none p-0">
           <Image
             src="/logo.png"
             alt="Sanatan AI Logo"
-            width={80}
-            height={80}
-            className="rounded-full drop-shadow-md hover:scale-105 transition-transform duration-200"
+            width={130}
+            height={130}
+            className="drop-shadow-md hover:scale-105 transition-transform duration-200"
             priority
           />
         </button>

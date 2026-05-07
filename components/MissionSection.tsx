@@ -4,16 +4,16 @@ import { useTranslations } from 'next-intl';
 import { useReveal } from '@/hooks/useReveal';
 
 const cards = [
-  { key: 'mission',    accent: 'saffron', num: '01' },
-  { key: 'vision',     accent: 'gold',    num: '02' },
-  { key: 'belief',     accent: 'maroon',  num: '03' },
-  { key: 'commitment', accent: 'gold',    num: '04' },
+  { key: 'mission',    accent: 'saffron', num: '01', sanskrit: 'लक्ष्य' },
+  { key: 'vision',     accent: 'gold',    num: '02', sanskrit: 'दृष्टि' },
+  { key: 'belief',     accent: 'maroon',  num: '03', sanskrit: 'आस्था'  },
+  { key: 'commitment', accent: 'gold',    num: '04', sanskrit: 'संकल्प' },
 ] as const;
 
 const accentStyles = {
-  saffron: { bar: 'from-saffron/80 to-transparent', label: 'text-saffron', heading: 'group-hover:text-saffron' },
-  gold:    { bar: 'from-gold to-transparent',       label: 'text-gold',    heading: 'group-hover:text-gold' },
-  maroon:  { bar: 'from-maroon to-transparent',     label: 'text-maroon',  heading: 'group-hover:text-maroon' },
+  saffron: { bar: 'from-saffron/80 to-transparent', label: 'text-saffron', heading: 'group-hover:text-saffron', border: 'hover:border-saffron/50' },
+  gold:    { bar: 'from-gold to-transparent',       label: 'text-gold',    heading: 'group-hover:text-gold',    border: 'hover:border-gold/60'    },
+  maroon:  { bar: 'from-maroon to-transparent',     label: 'text-maroon',  heading: 'group-hover:text-maroon',  border: 'hover:border-maroon/50'  },
 };
 
 export default function MissionSection() {
@@ -33,44 +33,48 @@ export default function MissionSection() {
           </h2>
         </div>
 
-        {/* Thin gold rule under heading */}
+        {/* Thin gold rule */}
         <div className="w-16 h-px bg-gradient-to-r from-transparent via-gold to-transparent mx-auto mb-20" />
 
         {/* Cards */}
         <div ref={gridRef} className="reveal grid grid-cols-1 md:grid-cols-2 gap-6">
-          {cards.map(({ key, accent, num }) => {
+          {cards.map(({ key, accent, num, sanskrit }) => {
             const s = accentStyles[accent];
             return (
               <div
                 key={key}
-                className="group relative border border-gold/20 bg-surface overflow-hidden p-10 md:p-12 flex flex-col justify-between min-h-[280px] hover:border-gold/40 hover:shadow-glass-hover transition-all duration-400"
+                className={`group relative border border-gold/20 bg-surface overflow-hidden p-10 md:p-12
+                  hover:shadow-glass-hover transition-all duration-400 ${s.border}`}
               >
-                {/* Ghost number — bottom right watermark */}
+                {/* Sanskrit watermark */}
                 <span
-                  className="absolute -bottom-3 -right-1 font-display font-bold leading-none select-none pointer-events-none text-brown-300/30"
-                  style={{ fontSize: '7rem' }}
+                  className="absolute -bottom-3 -right-1 font-display font-bold leading-none select-none pointer-events-none"
+                  style={{ fontSize: '7rem', color: 'rgba(197,155,39,0.06)' }}
                 >
-                  {num}
+                  {sanskrit}
                 </span>
 
-                {/* Top row: number pill + label */}
-                <div className="flex items-center gap-3 mb-6">
+                {/* Top row: number + accent line */}
+                <div className="flex items-center gap-3 mb-8">
                   <span className={`font-sans text-[0.65rem] font-semibold uppercase tracking-[0.25em] ${s.label}`}>
                     {num}
                   </span>
-                  <div className="flex-1 h-px bg-gold/20" />
+                  <div className={`flex-1 h-px bg-gradient-to-r ${s.bar} opacity-40`} />
                 </div>
 
                 {/* Heading */}
                 <h3
-                  className={`font-display text-4xl md:text-5xl text-espresso ${s.heading} transition-colors duration-300 mb-5 relative z-10`}
-                  style={{ fontWeight: 600, lineHeight: 1.1 }}
+                  className={`font-display text-3xl md:text-4xl text-espresso ${s.heading} transition-colors duration-300 mb-5 relative z-10`}
+                  style={{ fontWeight: 600, lineHeight: 1.15 }}
                 >
                   {t(`cards.${key}.title`)}
                 </h3>
 
+                {/* Divider */}
+                <div className={`h-px w-10 mb-5 bg-gradient-to-r ${s.bar} opacity-50`} />
+
                 {/* Body */}
-                <p className="font-sans text-brown-600 leading-relaxed text-[0.95rem] relative z-10 mt-auto">
+                <p className="font-sans text-brown-600 leading-relaxed text-[0.95rem] relative z-10">
                   {t(`cards.${key}.desc`)}
                 </p>
               </div>

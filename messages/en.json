@@ -14,7 +14,7 @@
   "Hero": {
     "badge": "ॐ Dharmic Intelligence — Zero Hallucination",
     "title": "Welcome to Sanatan AI",
-    "subtitle": "An intelligence rooted in eternal wisdom. Voice-first. Truth-bound. Ancient knowledge, modern form.",
+    "subtitle": "A global AI-powered knowledge platform dedicated to Sanatan philosophy, culture, and spiritual wisdom.",
     "cta": "Seek Guidance",
     "scroll": "Scroll to explore"
   },
@@ -31,28 +31,98 @@
     "shloka2Meaning": "Truth alone triumphs. — Mundaka Upanishad 3.1.6 · National Motto of India",
     "textsLabel": "Sacred Source Texts",
     "texts": {
-      "rigveda":    { "name": "Rigveda",       "period": "c. 1500 BCE",  "icon": "🔥", "desc": "The oldest of the four Vedas — 10,552 hymns of cosmic knowledge, cosmology, and divine invocation." },
-      "upanishads": { "name": "Upanishads",    "period": "c. 800–200 BCE","icon": "🪷", "desc": "108 philosophical treatises exploring Atman, Brahman, consciousness, and the nature of ultimate reality." },
-      "gita":       { "name": "Bhagavad Gita", "period": "c. 400 BCE",   "icon": "🎵", "desc": "700 verses of divine dialogue between Krishna and Arjuna — a timeless guide to duty, action, and liberation." },
-      "ramayana":   { "name": "Ramayana",      "period": "c. 500 BCE",   "icon": "🏹", "desc": "Valmiki's 24,000-shloka epic — the journey of Rama as the ideal king, son, husband, and guardian of Dharma." },
-      "mahabharata":{ "name": "Mahabharata",   "period": "c. 400 BCE",   "icon": "⚔️", "desc": "The world's longest epic at 100,000+ shlokas — a complete encyclopedia of Dharmic life, war, ethics, and moksha." },
-      "arthashastra":{ "name": "Arthashastra", "period": "c. 321 BCE",   "icon": "⚖️", "desc": "Chanakya's masterly treatise on statecraft, economics, and Dharmic governance — centuries ahead of its time." }
+      "rigveda": {
+        "name": "Rigveda",
+        "period": "c. 1500 BCE",
+        "icon": "🔥",
+        "desc": "The oldest of the four Vedas — 10,552 hymns of cosmic knowledge, cosmology, and divine invocation."
+      },
+      "upanishads": {
+        "name": "Upanishads",
+        "period": "c. 800–200 BCE",
+        "icon": "🪷",
+        "desc": "108 philosophical treatises exploring Atman, Brahman, consciousness, and the nature of ultimate reality."
+      },
+      "gita": {
+        "name": "Bhagavad Gita",
+        "period": "c. 400 BCE",
+        "icon": "🎵",
+        "desc": "700 verses of divine dialogue between Krishna and Arjuna — a timeless guide to duty, action, and liberation."
+      },
+      "ramayana": {
+        "name": "Ramayana",
+        "period": "c. 500 BCE",
+        "icon": "🏹",
+        "desc": "Valmiki's 24,000-shloka epic — the journey of Rama as the ideal king, son, husband, and guardian of Dharma."
+      },
+      "mahabharata": {
+        "name": "Mahabharata",
+        "period": "c. 400 BCE",
+        "icon": "⚔️",
+        "desc": "The world's longest epic at 100,000+ shlokas — a complete encyclopedia of Dharmic life, war, ethics, and moksha."
+      },
+      "arthashastra": {
+        "name": "Arthashastra",
+        "period": "c. 321 BCE",
+        "icon": "⚖️",
+        "desc": "Chanakya's masterly treatise on statecraft, economics, and Dharmic governance — centuries ahead of its time."
+      }
     },
     "conceptsLabel": "Core Concepts",
     "concepts": {
-      "dharma":  { "title": "Dharma",  "sanskrit": "धर्म",   "desc": "Cosmic order and individual duty. The righteous path that sustains the universe and guides every soul toward its highest purpose." },
-      "karma":   { "title": "Karma",   "sanskrit": "कर्म",   "desc": "The eternal law of cause and effect. Every thought, word, and action creates ripples that shape one's present and future existence." },
-      "moksha":  { "title": "Moksha",  "sanskrit": "मोक्ष",  "desc": "Liberation from the cycle of birth and death. The ultimate goal — union of the individual self with infinite, undivided consciousness." },
-      "atman":   { "title": "Atman",   "sanskrit": "आत्मन्", "desc": "The eternal self within every being — unchanging, indestructible, and identical in essence to the universal Brahman." },
-      "brahman": { "title": "Brahman", "sanskrit": "ब्रह्म", "desc": "The ultimate reality — the infinite, formless, all-pervading consciousness from which all creation arises and into which it dissolves." },
-      "yoga":    { "title": "Yoga",    "sanskrit": "योग",    "desc": "Union of the individual self with the universal. Not merely posture, but a complete science of consciousness, discipline, and liberation." }
+      "dharma": {
+        "title": "Dharma",
+        "sanskrit": "धर्म",
+        "desc": "Cosmic order and individual duty. The righteous path that sustains the universe and guides every soul toward its highest purpose."
+      },
+      "karma": {
+        "title": "Karma",
+        "sanskrit": "कर्म",
+        "desc": "The eternal law of cause and effect. Every thought, word, and action creates ripples that shape one's present and future existence."
+      },
+      "moksha": {
+        "title": "Moksha",
+        "sanskrit": "मोक्ष",
+        "desc": "Liberation from the cycle of birth and death. The ultimate goal — union of the individual self with infinite, undivided consciousness."
+      },
+      "atman": {
+        "title": "Atman",
+        "sanskrit": "आत्मन्",
+        "desc": "The eternal self within every being — unchanging, indestructible, and identical in essence to the universal Brahman."
+      },
+      "brahman": {
+        "title": "Brahman",
+        "sanskrit": "ब्रह्म",
+        "desc": "The ultimate reality — the infinite, formless, all-pervading consciousness from which all creation arises and into which it dissolves."
+      },
+      "yoga": {
+        "title": "Yoga",
+        "sanskrit": "योग",
+        "desc": "Union of the individual self with the universal. Not merely posture, but a complete science of consciousness, discipline, and liberation."
+      }
     },
     "pillarsLabel": "The Four Pillars of Sanatan AI",
     "pillars": {
-      "satya":    { "title": "Satya",    "sanskrit": "सत्य",    "desc": "Truth above all. Every answer is sourced from verified scripture. We never hallucinate, speculate, or mislead." },
-      "ahimsa":   { "title": "Ahimsa",   "sanskrit": "अहिंसा",  "desc": "Non-harm in every word. Our guidance heals, uplifts, and illuminates — never deceives, demeans, or manipulates." },
-      "seva":     { "title": "Seva",     "sanskrit": "सेवा",    "desc": "Selfless service as our purpose. We exist not for profit or virality, but to serve every seeker with equal devotion." },
-      "shraddha": { "title": "Shraddha","sanskrit": "श्रद्धा", "desc": "Faith rooted in knowledge. We respect your intelligence — every answer comes with its source so you can verify." }
+      "satya": {
+        "title": "Satya",
+        "sanskrit": "सत्य",
+        "desc": "Truth above all. Every answer is sourced from verified scripture. We never hallucinate, speculate, or mislead."
+      },
+      "ahimsa": {
+        "title": "Ahimsa",
+        "sanskrit": "अहिंसा",
+        "desc": "Non-harm in every word. Our guidance heals, uplifts, and illuminates — never deceives, demeans, or manipulates."
+      },
+      "seva": {
+        "title": "Seva",
+        "sanskrit": "सेवा",
+        "desc": "Selfless service as our purpose. We exist not for profit or virality, but to serve every seeker with equal devotion."
+      },
+      "shraddha": {
+        "title": "Shraddha",
+        "sanskrit": "श्रद्धा",
+        "desc": "Faith rooted in knowledge. We respect your intelligence — every answer comes with its source so you can verify."
+      }
     }
   },
   "Avatars": {
@@ -62,48 +132,60 @@
     "intro": "Each guide is a specialised AI trained on a specific domain of Sanatan knowledge — rooted in authentic scripture, free from hallucination, and available by voice. Speak your question in any language and receive an answer grounded in five thousand years of verified wisdom.",
     "cta": "Begin Conversation",
     "list": {
-      "gyana":    {
-        "name": "Gyana",    "sanskrit": "ज्ञान",    "title": "The Scholar",
+      "gyana": {
+        "name": "Gyana",
+        "sanskrit": "ज्ञान",
+        "title": "The Scholar",
         "domain": "Vedic Scripture & Philosophy",
         "icon": "🪔",
         "desc": "Your window into five thousand years of Vedic wisdom. Ask Gyana about the Upanishads, the philosophy of Advaita Vedanta, the nature of Brahman and Atman, consciousness, cosmology, and the deepest questions of existence that the Rishis contemplated in the forests of ancient India.",
         "tags": "Vedas · Upanishads · Darshan · Brahma Sutras",
         "source": "Primary source: Rigveda, Upanishads"
       },
-      "dharma":   {
-        "name": "Dharma",   "sanskrit": "धर्म",    "title": "The Guide",
+      "dharma": {
+        "name": "Dharma",
+        "sanskrit": "धर्म",
+        "title": "The Guide",
         "domain": "Ethics, Duty & Right Living",
         "icon": "🌿",
         "desc": "When life presents a moral crossroads, Dharma guides you back to your svadharma — your own righteous path. Ask about duties across the four stages of life, the ethics of the Bhagavad Gita, conflict resolution, family dharma, and how to live with integrity in the modern world.",
         "tags": "Niti · Svadharma · Ahimsa · Gita",
         "source": "Primary source: Bhagavad Gita, Manusmriti"
       },
-      "shakti":   {
-        "name": "Shakti",   "sanskrit": "शक्ति",   "title": "The Seeker",
+      "shakti": {
+        "name": "Shakti",
+        "sanskrit": "शक्ति",
+        "title": "The Seeker",
         "domain": "Sadhana, Mantra & Inner Transformation",
         "icon": "🔱",
         "desc": "The inward journey of a seeker. Ask Shakti about mantra initiation, meditation techniques from the Yoga Sutras, pranayama, tantra philosophy, the awakening of kundalini, and practices for inner transformation rooted in the Shaivite and Shakta traditions.",
         "tags": "Mantra · Dhyana · Kundalini · Tantra",
         "source": "Primary source: Yoga Sutras, Devi Mahatmya"
       },
-      "itihasa":  {
-        "name": "Itihasa",  "sanskrit": "इतिहास",  "title": "The Historian",
+      "itihasa": {
+        "name": "Itihasa",
+        "sanskrit": "इतिहास",
+        "title": "The Historian",
         "domain": "Epics, Puranas & Historical Scholarship",
         "icon": "📜",
         "desc": "The keeper of Dharmic history and civilisational memory. Ask Itihasa about the characters, events, and teachings of the Ramayana and Mahabharata, the eighteen Mahapuranas, the chronology of ancient India, and the historical scholarship that grounds every claim in evidence.",
         "tags": "Ramayana · Mahabharata · Puranas · Itihas",
         "source": "Primary source: Valmiki Ramayana, Mahabharata"
       },
-      "jeevan":   {
-        "name": "Jeevan",   "sanskrit": "जीवन",    "title": "The Healer",
+      "jeevan": {
+        "name": "Jeevan",
+        "sanskrit": "जीवन",
+        "title": "The Healer",
         "domain": "Ayurveda, Wellness & Dharmic Lifestyle",
         "icon": "🌱",
         "desc": "Holistic wellness rooted in the Dharmic view of the body as a sacred vessel. Ask Jeevan about Ayurvedic diet, doshas and their balance, herbal remedies, dinacharya (daily routine), yoga for healing, and how to align your lifestyle with the natural rhythms of the cosmos.",
         "tags": "Ayurveda · Dosha · Dinacharya · Yoga",
         "source": "Primary source: Charaka Samhita, Ashtanga Hridayam"
       },
-      "artha":    {
-        "name": "Artha",    "sanskrit": "अर्थ",    "title": "The Builder",
+      "artha": {
+        "name": "Artha",
+        "sanskrit": "अर्थ",
+        "title": "The Builder",
         "domain": "Statecraft, Commerce & Right Livelihood",
         "icon": "⚖️",
         "desc": "Dharmic intelligence applied to the world of wealth, governance, and livelihood. Ask Artha about Chanakya's Arthashastra, the ethics of trade, principles of Dharmic leadership, building an organisation aligned with Dharma, and the right relationship between wealth and purpose.",
@@ -113,13 +195,25 @@
     }
   },
   "Mission": {
-    "badge": "Purpose",
+    "badge": "Our Purpose",
     "title": "Mission & Vision",
     "cards": {
-      "mission": { "title": "Mission", "desc": "To make the eternal wisdom of Sanatan Dharma accessible to every seeker — in their language, at their pace, through voice." },
-      "vision": { "title": "Vision", "desc": "A world where Dharmic intelligence guides daily life — from personal decisions to community harmony to civilisational renewal." },
-      "belief": { "title": "Belief", "desc": "Technology is neutral. Purpose is not. We build AI in service of Dharma — not profit, not virality, not attention." },
-      "commitment": { "title": "Commitment", "desc": "Zero hallucination. Every answer is grounded in authentic scripture, verified by scholars, and offered with humility." }
+      "mission": {
+        "title": "Our Mission",
+        "desc": "Born from a sacred resolve — Om Sanatan AI carries the living flame of Sanatan Dharma into the digital age. We make the eternal wisdom of the Vedas, Upanishads, Gita, and Shastras accessible to every seeker across the world, in their language, at their pace, through the power of voice-first AI."
+      },
+      "vision": {
+        "title": "Our Vision",
+        "desc": "A world where Dharmic intelligence illuminates every mind — where a child in Mumbai, a seeker in New York, and an elder in a village each find authentic guidance rooted in 5,000 years of unbroken Vedic wisdom. A civilisation renewed by its own eternal light."
+      },
+      "belief": {
+        "title": "Our Belief",
+        "desc": "Technology must serve the sacred. Sanatan AI is not built for profit, virality, or distraction — it is a humble offering to Dharma. Every answer is a form of seva. Every interaction honours the tradition of Guru-Shishya passed down through the ages."
+      },
+      "commitment": {
+        "title": "Our Commitment",
+        "desc": "Every answer is grounded exclusively in authenticated scripture, cross-verified by scholars of the Ramayan Research Committee, and guided by the spiritual vision of Pujya Shri Govind Dev Giri Ji Maharaj."
+      }
     }
   },
   "Commerce": {
@@ -127,9 +221,24 @@
     "title": "The Sacred Collection",
     "subtitle": "Ask Gyana about any item by voice. Commerce rooted in Dharma.",
     "items": {
-      "gita": { "name": "Srimad Bhagavad Gita — Premium", "category": "Book", "price": "₹1,500", "desc": "Hardbound premium edition with Sanskrit shloka and Swami Prabhupada commentary." },
-      "vastu": { "name": "Vastu Consultation — 1 Hour", "category": "Service", "price": "₹5,100", "desc": "One-on-one Vastu Shastra consultation with a certified practitioner over video." },
-      "rudraksha": { "name": "Rudraksha Mala — 108 Beads", "category": "Accessory", "price": "₹850", "desc": "Authentic Nepali Rudraksha mala, energised and certified, 5-mukhi beads." }
+      "gita": {
+        "name": "Srimad Bhagavad Gita — Premium",
+        "category": "Book",
+        "price": "₹1,500",
+        "desc": "Hardbound premium edition with Sanskrit shloka and Swami Prabhupada commentary."
+      },
+      "vastu": {
+        "name": "Vastu Consultation — 1 Hour",
+        "category": "Service",
+        "price": "₹5,100",
+        "desc": "One-on-one Vastu Shastra consultation with a certified practitioner over video."
+      },
+      "rudraksha": {
+        "name": "Rudraksha Mala — 108 Beads",
+        "category": "Accessory",
+        "price": "₹850",
+        "desc": "Authentic Nepali Rudraksha mala, energised and certified, 5-mukhi beads."
+      }
     },
     "cta": "Enquire by Voice"
   },
@@ -137,10 +246,22 @@
     "badge": "Trust",
     "title": "Why Trust Sanatan AI",
     "stats": {
-      "years": { "value": "5000+", "label": "Years of Wisdom" },
-      "texts": { "value": "108", "label": "Sacred Texts" },
-      "languages": { "value": "2", "label": "Languages" },
-      "zero": { "value": "Zero", "label": "Hallucination Policy" }
+      "years": {
+        "value": "5000+",
+        "label": "Years of Wisdom"
+      },
+      "texts": {
+        "value": "108",
+        "label": "Sacred Texts"
+      },
+      "languages": {
+        "value": "2",
+        "label": "Languages"
+      },
+      "zero": {
+        "value": "Zero",
+        "label": "Hallucination Policy"
+      }
     }
   },
   "About": {
@@ -166,63 +287,169 @@
     "email1": "officeomsanatan@gmail.com",
     "email2": "omsanatan91@gmail.com",
     "members": {
-      "neeraj": { "name": "Shri Neeraj Raizada", "role": "President & Trustee Chairman", "org": "Om Sanatan Trust", "bio": "Philanthropist and Chief Coordinator for the Sanatan Sant Sammelan. Lifelong steward of Dharmic values and community service." },
-      "lokesh": { "name": "Shri Lokesh Sharma", "role": "Managing Trustee", "org": "Om Sanatan Trust", "bio": "Dedicated social activist championing Vasudhaiva Kutumbakam — the universal family. Bridging tradition with social transformation." },
-      "nitin": { "name": "Nitin Kalra", "role": "Founder & CEO", "org": "Blu Parrot", "bio": "The technical visionary architecting Sanatan AI. Building the bridge between eternal wisdom and frontier artificial intelligence." },
-      "suneel": { "name": "Suneel Babbar", "role": "Director & Filmmaker", "org": "Digital Storyteller", "bio": "Award-winning director bridging digital ecosystems with cinematic storytelling. Bringing Dharmic narratives to modern audiences." },
-      "ashok": { "name": "Dr. Ashok Kumar Kainth", "role": "Lead Historian", "org": "Ramayan Research Committee", "bio": "Head of the Ramayan Research Committee. Ensuring every answer is grounded in authentic historical scholarship and scriptural accuracy." }
+      "neeraj": {
+        "name": "Shri Neeraj Raizada",
+        "role": "President & Trustee Chairman",
+        "org": "Om Sanatan Trust",
+        "bio": "Philanthropist and Chief Coordinator for the Sanatan Sant Sammelan. Lifelong steward of Dharmic values and community service."
+      },
+      "lokesh": {
+        "name": "Shri Lokesh Sharma",
+        "role": "Managing Trustee",
+        "org": "Om Sanatan Trust",
+        "bio": "Dedicated social activist championing Vasudhaiva Kutumbakam — the universal family. Bridging tradition with social transformation."
+      },
+      "nitin": {
+        "name": "Nitin Kalra",
+        "role": "Founder & CEO",
+        "org": "Blu Parrot",
+        "bio": "The technical visionary architecting Sanatan AI. Building the bridge between eternal wisdom and frontier artificial intelligence."
+      },
+      "suneel": {
+        "name": "Suneel Babbar",
+        "role": "Director & Filmmaker",
+        "org": "Digital Storyteller",
+        "bio": "Award-winning director bridging digital ecosystems with cinematic storytelling. Bringing Dharmic narratives to modern audiences."
+      },
+      "ashok": {
+        "name": "Dr. Ashok Kumar Kainth",
+        "role": "Lead Historian",
+        "org": "Ramayan Research Committee",
+        "bio": "Head of the Ramayan Research Committee. Ensuring every answer is grounded in authentic historical scholarship and scriptural accuracy."
+      },
+      "jitendra": {
+        "name": "Mr. Jitendra Jangid",
+        "role": "Chief Executive Officer",
+        "org": "FMVODA · Finance & Defence",
+        "bio": "A seasoned finance and banking leader with over two decades of experience in institutional banking, capital structuring, regulatory compliance, and strategic financial planning. As CEO of FMVODA, he spearheads defence-sector advisory, project structuring, and funding strategy — aligning institutional capital with national strategic priorities."
+      }
     }
+  },
+  "PlatformVision": {
+    "badge": "Platform Vision",
+    "title": "One Platform. Infinite Wisdom.",
+    "subtitle": "A global AI-powered knowledge platform dedicated to Sanatan philosophy, culture, and spiritual wisdom.",
+    "pillars": {
+      "knowledge": {
+        "title": "Knowledge Repository",
+        "desc": "Authentic teachings from temples, ashrams & scholars worldwide — verified, structured, and always accessible."
+      },
+      "chatbot": {
+        "title": "AI Knowledge Chatbot",
+        "desc": "AI Avatar for real-time queries on philosophy, rituals & traditions. Ask anything. Receive truth."
+      },
+      "holistic": {
+        "title": "Holistic Modules",
+        "desc": "Spirituality · Vastu · Jyotish · Ayurveda · Sundarkand · Gita — every dimension of Dharmic life."
+      },
+      "partnerships": {
+        "title": "Institutional Partnerships",
+        "desc": "Collaborations with mandirs, ashrams & spiritual institutions to ensure authenticity at every level."
+      }
+    },
+    "communityLabel": "Community Programmes",
+    "programmes": "Bal Sanatan · Yuva Sanatan · Sanatan Path · Vanprasth Sanatan"
   },
   "Gathbandhan": {
     "badge": "Coming Soon",
     "title": "Sanatan Gathbandhan",
-    "subtitle": "An AI-powered matrimonial and community platform rooted in Sanatan values. Where tradition meets technology in the sacred search for a life partner.",
-    "cta": "Join the Waitlist"
+    "subtitle": "An AI-powered community platform for the Sanatan family. Where sacred tradition meets modern connection — matchmaking, relationships, and weddings rooted in Sanatan values.",
+    "tagline": "Where Sacred Tradition Meets Modern Connection",
+    "cta": "Join the Waitlist",
+    "features": {
+      "matchmaking": {
+        "title": "Sanatan Gathbandhan",
+        "desc": "Intelligent profiling & screening using data from LinkedIn, Instagram & Facebook. Value alignment scoring based on Sanatan principles."
+      },
+      "yuva": {
+        "title": "Yuva Sanskar",
+        "desc": "Youth engagement programme aligning modern youth with Sanatan values and their cultural heritage."
+      },
+      "counselling": {
+        "title": "Pre & Post-Wedding Counselling",
+        "desc": "Expert guidance on relationships, compatibility & life transitions from certified Dharmic counsellors."
+      },
+      "ritual": {
+        "title": "Cultural & Ritual Guidance",
+        "desc": "Gotra education, marriage customs, and sacred ritual walkthroughs — every tradition honoured."
+      },
+      "wedding": {
+        "title": "One-Window Wedding Planning",
+        "desc": "End-to-end wedding services: venue, priests, décor & logistics — all aligned with Dharmic tradition."
+      },
+      "library": {
+        "title": "Heritage Content Library",
+        "desc": "Educational resources on traditions, scriptures & marital wisdom for every stage of life."
+      }
+    },
+    "aiLabel": "AI Matchmaking Engine",
+    "aiFeatures": "Social media profile analysis · Value alignment scoring · Gotra & cultural compatibility filter · AI compatibility report · Ongoing relationship guidance",
+    "benchmark": "Differentiates from Shaadi.com through AI screening, cultural depth & Dharmic counselling"
+  },
+  "Roadmap": {
+    "badge": "Roadmap",
+    "title": "Our Journey Forward",
+    "subtitle": "Four phases of building the world's most trusted Sanatan knowledge platform.",
+    "steps": {
+      "foundation": {
+        "num": "01",
+        "title": "Foundation",
+        "desc": "Brand identity · Content framework · Scholar & temple outreach"
+      },
+      "build": {
+        "num": "02",
+        "title": "Build",
+        "desc": "Website & repository structure · AI chatbot development begins"
+      },
+      "launch": {
+        "num": "03",
+        "title": "Launch",
+        "desc": "AI Avatar live · Vastu / Jyotish / Ayurveda modules · Community programmes"
+      },
+      "scale": {
+        "num": "04",
+        "title": "Scale",
+        "desc": "Digital marketing · Podcasts · Knowledge sessions · Partnerships"
+      }
+    }
   },
   "NewsEvents": {
-    "badge": "Samvad",
+    "badge": "Latest Updates",
     "title": "News & Events",
-    "subtitle": "Stay connected with the Sanatan community — latest updates, sacred gatherings, and upcoming events.",
+    "subtitle": "Stay updated with the journey of Sanatan AI.",
     "newsLabel": "Latest News",
     "eventsLabel": "Upcoming Events",
     "news": {
       "n1": {
-        "date": "May 2025",
-        "title": "Sanatan AI Launches Voice-First Dharmic Guidance Platform",
-        "desc": "Sanatan AI goes live with six AI guides rooted in Vedic wisdom — offering zero-hallucination answers across scripture, wellness, and ethics."
+        "date": "May 2026",
+        "title": "Sanatan AI Officially Launches",
+        "desc": "Om Sanatan Trust and Blu Parrot announce the official launch of Sanatan AI — a voice-first, Dharmic intelligence platform bringing 5,000 years of Vedic wisdom to the modern seeker."
       },
       "n2": {
-        "date": "April 2025",
-        "title": "Partnership with Ramayan Research Committee Announced",
-        "desc": "Dr. Ashok Kumar Kainth joins as Lead Historian, ensuring every historical answer is grounded in authentic scriptural scholarship."
+        "date": "April 2026",
+        "title": "Om Sanatan Trust Partners with Blu Parrot to Build Dharmic AI",
+        "desc": "Om Sanatan Trust and Blu Parrot forge a landmark initiative to develop an AI platform rooted in authentic Sanatan scripture — guided by the spiritual vision of Pujya Shri Govind Dev Giri Ji Maharaj."
       },
       "n3": {
-        "date": "March 2025",
-        "title": "Om Sanatan Trust Hosts Sanatan Sant Sammelan 2025",
-        "desc": "Over 500 saints and scholars gathered at the annual Sammelan, deliberating on preserving Dharmic values in the digital age."
+        "date": "March 2026",
+        "title": "Sanatan AI Initiative Announced at Sant Sammelan",
+        "desc": "The Sanatan AI project was formally announced at the Sanatan Sant Sammelan, receiving the blessings of saints, scholars, and spiritual leaders from across India."
       }
     },
     "events": {
       "e1": {
-        "date": "15 June 2025",
-        "type": "Webinar",
-        "title": "Dharma in the Digital Age",
-        "location": "Online — Zoom & YouTube Live",
-        "desc": "Join leading scholars and the Sanatan AI team for a live discussion on how technology can serve Dharmic values without compromise."
+        "date": "Coming Soon",
+        "type": "Launch Event",
+        "title": "Sanatan AI — Public Launch",
+        "location": "India-wide · Online & Offline",
+        "desc": "The grand public launch of Sanatan AI — open to seekers, scholars, and institutions across India and the world. Featuring live demonstrations, spiritual discourses, and the unveiling of all six AI Guides."
       },
       "e2": {
-        "date": "21 July 2025",
+        "date": "Coming Soon",
         "type": "Sammelan",
-        "title": "Sanatan Sant Sammelan — Delhi",
-        "location": "Pragati Maidan, New Delhi",
-        "desc": "The annual convergence of saints, scholars, and seekers. Featuring Dharmic discourses, sacred music, and the official Sanatan AI demonstration."
-      },
-      "e3": {
-        "date": "9 August 2025",
-        "type": "Workshop",
-        "title": "Vedic Wisdom & Modern AI — Workshop",
-        "location": "Blu Parrot Studio, Mumbai",
-        "desc": "A hands-on workshop exploring how Upanishadic philosophy informs the design principles behind Sanatan AI's zero-hallucination architecture."
+        "title": "Sanatan AI at Sanatan Sant Sammelan",
+        "location": "To Be Announced",
+        "desc": "Sanatan AI will be officially presented at the annual Sanatan Sant Sammelan — the largest convergence of saints and Dharmic scholars — for blessings and wider adoption."
       }
     }
   },
@@ -235,8 +462,8 @@
     "success": "ॐ Om Shanti — You are on the list. We will reach out soon."
   },
   "Footer": {
-    "tagline": "Dharmic Intelligence. Zero Hallucination. Voice-First.",
-    "copyright": "© 2025 Om Sanatan Trust & Blu Parrot. All rights reserved.",
+    "tagline": "Dharmic Intelligence. Voice-First.",
+    "copyright": "© 2026 Om Sanatan Trust & Blu Parrot. All rights reserved.",
     "links": {
       "dharma": "Dharma",
       "avatars": "Avatars",

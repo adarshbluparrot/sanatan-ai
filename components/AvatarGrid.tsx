@@ -89,15 +89,6 @@ export default function AvatarGrid() {
                     </span>
                   </div>
 
-                  {/* ── Icon ────────────────────────────────────── */}
-                  <div
-                    className="text-5xl mb-5 inline-block transition-transform duration-300
-                      group-hover:scale-105 w-14 h-14 flex items-center justify-center
-                      bg-surface border border-gold/15"
-                  >
-                    {t(`list.${key}.icon`)}
-                  </div>
-
                   {/* ── Name + role ─────────────────────────────── */}
                   <h3
                     className={`font-display text-4xl text-espresso mb-1
