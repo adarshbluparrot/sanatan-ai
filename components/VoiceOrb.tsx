@@ -11,8 +11,9 @@ interface Props {
 
 export default function VoiceOrb({ onActiveChange }: Props) {
   const t = useTranslations('Hero');
-  const [state, setState]         = useState<OrbState>('inactive');
+  const [state, setState]           = useState<OrbState>('inactive');
   const [transcript, setTranscript] = useState('');
+  const [error, setError]           = useState('');
   const vapiRef = useRef<any>(null);
 
   const setStateAndNotify = (s: OrbState) => {
@@ -31,27 +32,41 @@ export default function VoiceOrb({ onActiveChange }: Props) {
 
   const startSession = useCallback(async () => {
     if (state !== 'inactive') return;
+    setError('');
     setStateAndNotify('connecting');
     try {
-      const { default: Vapi } = await import('@vapi-ai/web');
-      const vapi = new Vapi(process.env.NEXT_PUBLIC_VAPI_PUBLIC_KEY || 'demo');
-      vapiRef.current = vapi;
-      vapi.on('call-start', () => setStateAndNotify('listening'));
-      vapi.on('speech-start', () => setStateAndNotify('speaking'));
-      vapi.on('speech-end',   () => setStateAndNotify('listening'));
-      vapi.on('call-end',     () => { setStateAndNotify('inactive'); setTranscript(''); vapiRef.current = null; });
-      vapi.on('message', (msg: any) => {
-        if (msg?.type === 'transcript' && msg?.transcript) setTranscript(msg.transcript);
-      });
+      const publicKey  = process.env.NEXT_PUBLIC_VAPI_PUBLIC_KEY;
       const assistantId = process.env.NEXT_PUBLIC_VAPI_GYANA_ID;
-      if (assistantId) {
-        await vapi.start(assistantId);
-      } else {
+
+      if (!publicKey || !assistantId) {
+        // Demo mode — no keys configured
         setTimeout(() => setStateAndNotify('listening'), 800);
         setTimeout(() => { setTranscript('ॐ Namaste. I am Gyana, your Dharmic guide. How may I serve you today?'); setStateAndNotify('speaking'); }, 2000);
         setTimeout(() => { setStateAndNotify('inactive'); setTranscript(''); }, 6000);
+        return;
       }
-    } catch {
+
+      const { default: Vapi } = await import('@vapi-ai/web');
+      const vapi = new Vapi(publicKey);
+      vapiRef.current = vapi;
+
+      vapi.on('call-start',   () => setStateAndNotify('listening'));
+      vapi.on('speech-start', () => setStateAndNotify('speaking'));
+      vapi.on('speech-end',   () => setStateAndNotify('listening'));
+      vapi.on('call-end',     () => { setStateAndNotify('inactive'); setTranscript(''); vapiRef.current = null; });
+      vapi.on('error',        (e: any) => {
+        console.error('[Vapi error]', e);
+        setError(e?.message || 'Connection failed. Please try again.');
+        setStateAndNotify('inactive');
+      });
+      vapi.on('message', (msg: any) => {
+        if (msg?.type === 'transcript' && msg?.transcript) setTranscript(msg.transcript);
+      });
+
+      await vapi.start(assistantId);
+    } catch (e: any) {
+      console.error('[VoiceOrb startSession]', e);
+      setError(e?.message || 'Could not start voice session. Check microphone permissions.');
       setStateAndNotify('inactive');
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -117,9 +132,11 @@ export default function VoiceOrb({ onActiveChange }: Props) {
       <p className="text-sm font-serif italic text-gold/80 tracking-wide">{statusText}</p>
 
       <div className="h-20 w-72 flex items-center justify-center text-center">
-        {transcript && (
+        {error ? (
+          <p className="font-sans text-saffron text-xs leading-relaxed">{error}</p>
+        ) : transcript ? (
           <p className="font-serif italic text-brown-600 text-sm leading-relaxed animate-fade-in">{transcript}</p>
-        )}
+        ) : null}
       </div>
 
       {state !== 'inactive' && (
