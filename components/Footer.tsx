@@ -164,8 +164,8 @@ export default function Footer() {
               <p style={{ color: MUTED, fontSize: '0.65rem', textTransform: 'uppercase' as const, letterSpacing: '0.22em', marginBottom: '0.75rem' }}>
                 Social
               </p>
-              {['Twitter / X', 'YouTube', 'Instagram'].map(s => (
-                <p key={s} style={{ color: '#fff', fontSize: '0.78rem', letterSpacing: '0.05em', marginBottom: '0.4rem', opacity: 0.92}}>
+              {['#OmSanatan', '#SwamiGovindaDevGiri', 'YouTube · Instagram'].map(s => (
+                <p key={s} style={{ color: '#fff', fontSize: '0.75rem', letterSpacing: '0.03em', marginBottom: '0.4rem', opacity: 0.92 }}>
                   {s}
                 </p>
               ))}
@@ -174,12 +174,11 @@ export default function Footer() {
               <p style={{ color: MUTED, fontSize: '0.65rem', textTransform: 'uppercase' as const, letterSpacing: '0.22em', marginBottom: '0.75rem' }}>
                 Contact
               </p>
-              <p style={{ color: '#fff', fontSize: '0.78rem', letterSpacing: '0.05em', opacity: 0.75, marginBottom: '0.4rem' }}>
-                hello@sanatanai.in
-              </p>
-              <p style={{ color: '#fff', fontSize: '0.78rem', letterSpacing: '0.05em', opacity: 0.92}}>
-                Om Sanatan Trust
-              </p>
+              {['+91 99680 15558', '+91 70114 41873', 'officeomsanatan@gmail.com', 'omsanatan91@gmail.com'].map(c => (
+                <p key={c} style={{ color: '#fff', fontSize: '0.73rem', letterSpacing: '0.02em', opacity: 0.92, marginBottom: '0.35rem', wordBreak: 'break-all' as const }}>
+                  {c}
+                </p>
+              ))}
             </div>
           </div>
 
