@@ -192,7 +192,7 @@ export default function Footer() {
             {t('copyright')}
           </p>
           <p style={{ color: MUTED, fontSize: '0.65rem', letterSpacing: '0.12em', margin: 0 }}>
-            Inspired by Sanatan wisdom, thoughtfully developed by{' '}
+            Created with devotion by{' '}
             <a
               href="https://bluparrot.in/"
               target="_blank"
