@@ -174,7 +174,7 @@ export default function Footer() {
               <p style={{ color: MUTED, fontSize: '0.65rem', textTransform: 'uppercase' as const, letterSpacing: '0.22em', marginBottom: '0.75rem' }}>
                 Contact
               </p>
-              {['+91 99680 15558', '+91 70114 41873', 'om@sanatan.org', 'om@sanatan.org'].map(c => (
+              {['+91 99680 15558', '+91 70114 41873', 'om@sanatan.org'].map(c => (
                 <p key={c} style={{ color: '#fff', fontSize: '0.73rem', letterSpacing: '0.02em', opacity: 0.92, marginBottom: '0.35rem', wordBreak: 'break-all' as const }}>
                   {c}
                 </p>
