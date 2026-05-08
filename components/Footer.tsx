@@ -67,7 +67,7 @@ export default function Footer() {
                 SANATAN AI
               </div>
               <div style={{ color: MUTED, fontSize: '0.65rem', letterSpacing: '0.18em', marginTop: '0.25rem', textTransform: 'uppercase' }}>
-                Om Sanatan Trust · Blu Parrot
+                Om Sanatan Trust
               </div>
             </div>
           </div>

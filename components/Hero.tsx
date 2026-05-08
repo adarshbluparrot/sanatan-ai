@@ -141,7 +141,6 @@ export default function Hero() {
           <span
             className="inline-flex items-center gap-2 font-sans text-[0.68rem] uppercase tracking-[0.25em] text-maroon/80 border border-maroon/20 px-4 py-2 bg-maroon/[0.04]"
           >
-            <span className="text-gold">ॐ</span>
             {t('badge')}
           </span>
         </div>
