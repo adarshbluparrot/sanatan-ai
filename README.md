@@ -34,3 +34,23 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Deploy on Netlify
+
+This project includes `netlify.toml` for Netlify builds:
+
+```toml
+[build]
+  command = "npm run build"
+  publish = ".next"
+```
+
+No environment variables are required for the public website. The voice assistant uses demo mode when Vapi keys are not configured.
+
+Optional environment variables for later:
+
+- `ADMIN_PASSWORD` for the admin content API.
+- `NEXT_PUBLIC_VAPI_PUBLIC_KEY` and `NEXT_PUBLIC_VAPI_GYANA_ID` for the live voice assistant.
+- `BLOB_READ_WRITE_TOKEN` if you want admin content edits to persist through Vercel Blob.
+
+Netlify supports modern Next.js App Router projects through its OpenNext adapter, so no pinned Netlify Next.js plugin is required.
