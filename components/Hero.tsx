@@ -11,10 +11,10 @@ const stats = [
 ] as const;
 
 const features = [
-  { icon: '🎙', text: 'Voice-First' },
-  { icon: '📜', text: 'Vedic Scripture' },
-  { icon: '✦',  text: 'Dharmic Intelligence' },
-  { icon: '🪔', text: 'Ancient Wisdom' },
+  { sanskrit: 'संवादः', roman: 'Saṁvādaḥ', meaning: 'Interaction'       },
+  { sanskrit: 'श्रुतिः', roman: 'Śrutiḥ',   meaning: 'Sacred Knowledge'  },
+  { sanskrit: 'प्रज्ञा',  roman: 'Prajñā',   meaning: 'Intelligence'      },
+  { sanskrit: 'तत्त्वम्', roman: 'Tattvam',  meaning: 'Truth'             },
 ] as const;
 
 export default function Hero() {
@@ -186,13 +186,16 @@ export default function Hero() {
 
         {/* Feature pills */}
         <div className={`${cls(4)} flex flex-wrap items-center justify-center gap-3 mt-8`}>
-          {features.map(({ icon, text }) => (
+          {features.map(({ sanskrit, roman, meaning }) => (
             <span
-              key={text}
-              className="inline-flex items-center gap-1.5 font-sans text-[0.7rem] uppercase tracking-[0.18em] text-brown-500 border border-gold/25 px-3.5 py-2 bg-white/60"
+              key={roman}
+              className="inline-flex flex-col items-center font-sans border border-gold/25 px-5 py-2.5 bg-white/60 text-center"
             >
-              <span>{icon}</span>
-              {text}
+              <span className="font-display text-maroon text-base leading-tight" style={{ fontWeight: 600 }}>
+                {sanskrit}
+              </span>
+              <span className="text-[0.6rem] tracking-[0.15em] text-gold/80 italic mt-0.5">{roman}</span>
+              <span className="text-[0.58rem] uppercase tracking-[0.2em] text-brown-400 mt-0.5">{meaning}</span>
             </span>
           ))}
         </div>
