@@ -192,8 +192,17 @@ export default function Footer() {
             {t('copyright')}
           </p>
           <p style={{ color: MUTED, fontSize: '0.65rem', letterSpacing: '0.12em', margin: 0 }}>
-            Designed &amp; Developed by{' '}
-            <span style={{ color: GOLD, fontWeight: 600 }}>Blu Parrot</span>
+            Inspired by Sanatan wisdom, thoughtfully developed by{' '}
+            <a
+              href="https://bluparrot.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: GOLD, fontWeight: 600, textDecoration: 'none', borderBottom: `1px solid ${GOLD}60`, paddingBottom: '1px', transition: 'color 0.2s' }}
+              onMouseEnter={e => (e.currentTarget.style.color = '#fff')}
+              onMouseLeave={e => (e.currentTarget.style.color = GOLD)}
+            >
+              Blu Parrot
+            </a>
           </p>
           <p style={{ color: MUTED, fontSize: '0.65rem', letterSpacing: '0.12em', margin: 0 }}>
             Privacy Policy · Terms of Use
