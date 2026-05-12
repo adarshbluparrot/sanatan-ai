@@ -2,8 +2,10 @@
 
 import { useTranslations, useLocale } from 'next-intl';
 import { useRouter, usePathname } from '@/i18n/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+
+const GATHBANDHAN_URL = 'https://gathbandhan.omsanatan.org';
 
 export default function NavBar() {
   const t = useTranslations('Nav');
@@ -11,11 +13,24 @@ export default function NavBar() {
   const router = useRouter();
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const dropdownRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const handler = () => setScrolled(window.scrollY > 20);
     window.addEventListener('scroll', handler);
     return () => window.removeEventListener('scroll', handler);
+  }, []);
+
+  // Close dropdown on outside click
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
+        setDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handler);
+    return () => document.removeEventListener('mousedown', handler);
   }, []);
 
   const toggleLang = () => {
@@ -34,13 +49,16 @@ export default function NavBar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 py-1 flex items-center justify-between">
-        <button onClick={() => router.push('/')} className="flex items-center cursor-pointer bg-transparent border-none p-0">
+        <button
+          onClick={() => router.push('/')}
+          className="flex items-center cursor-pointer border-none p-0 bg-transparent hover:scale-105 transition-transform duration-200"
+        >
           <Image
-            src="/logo.png"
+            src="/logo-v2.png"
             alt="Sanatan AI Logo"
-            width={130}
-            height={130}
-            className="drop-shadow-md hover:scale-105 transition-transform duration-200"
+            width={110}
+            height={110}
+            className="drop-shadow-md"
             priority
           />
         </button>
@@ -56,18 +74,69 @@ export default function NavBar() {
               <span className="absolute -bottom-2 left-1/2 w-0 h-px bg-gold transition-all group-hover:w-full group-hover:left-0 duration-300"></span>
             </button>
           ))}
+
           <button
             onClick={() => router.push('/gallery')}
             className="relative font-sans uppercase tracking-widest text-xs border border-gold/30 text-gold/80 px-4 py-1.5 hover:bg-gold hover:text-espresso transition-all duration-300 group"
           >
             {t('links.gallery')}
           </button>
-          <button
-            onClick={() => router.push('/gathbandhan')}
-            className="relative font-sans uppercase tracking-widest text-xs border border-maroon/30 text-maroon/80 px-4 py-1.5 hover:bg-maroon hover:text-white transition-all duration-300 group"
-          >
-            {t('links.gathbandhan')}
-          </button>
+
+          {/* Gathbandhan dropdown */}
+          <div ref={dropdownRef} className="relative">
+            <button
+              onClick={() => setDropdownOpen(v => !v)}
+              className="relative font-sans uppercase tracking-widest text-xs border border-maroon/30 text-maroon/80 px-4 py-1.5 hover:bg-maroon hover:text-white transition-all duration-300 flex items-center gap-1.5"
+            >
+              {t('links.gathbandhan')}
+              <svg
+                width="8" height="8" viewBox="0 0 8 8" fill="currentColor"
+                className={`transition-transform duration-200 ${dropdownOpen ? 'rotate-180' : ''}`}
+              >
+                <path d="M0 2l4 4 4-4z"/>
+              </svg>
+            </button>
+
+            {dropdownOpen && (
+              <div className="absolute right-0 top-full mt-2 w-52 bg-bg/95 backdrop-blur-xl border border-gold/20 shadow-glass z-50 overflow-hidden">
+                {/* Introduction */}
+                <button
+                  onClick={() => {
+                    setDropdownOpen(false);
+                    // Navigate home first if not there, then scroll
+                    if (pathname !== '/') {
+                      router.push('/');
+                      setTimeout(() => document.getElementById('gathbandhan')?.scrollIntoView({ behavior: 'smooth' }), 300);
+                    } else {
+                      document.getElementById('gathbandhan')?.scrollIntoView({ behavior: 'smooth' });
+                    }
+                  }}
+                  className="w-full flex items-center gap-3 px-4 py-3 font-sans text-[0.65rem] uppercase tracking-[0.18em] text-espresso/70 hover:text-maroon hover:bg-maroon/5 transition-all duration-200 text-left border-b border-gold/10"
+                >
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>
+                  </svg>
+                  Introduction
+                </button>
+
+                {/* Visit Platform */}
+                <a
+                  href={GATHBANDHAN_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setDropdownOpen(false)}
+                  className="w-full flex items-center gap-3 px-4 py-3 font-sans text-[0.65rem] uppercase tracking-[0.18em] text-maroon/80 hover:text-white hover:bg-maroon transition-all duration-200"
+                >
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                    <polyline points="15 3 21 3 21 9"/>
+                    <line x1="10" y1="14" x2="21" y2="3"/>
+                  </svg>
+                  Visit Platform
+                </a>
+              </div>
+            )}
+          </div>
         </div>
 
         <button

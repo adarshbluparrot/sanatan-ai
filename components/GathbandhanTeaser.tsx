@@ -1,12 +1,12 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
-import { useRouter } from '@/i18n/navigation';
 import { useReveal } from '@/hooks/useReveal';
+
+const GATHBANDHAN_URL = 'https://gathbandhan.omsanatan.org';
 
 export default function GathbandhanTeaser() {
   const t = useTranslations('Gathbandhan');
-  const router = useRouter();
   const ref = useReveal();
 
   return (
@@ -25,12 +25,19 @@ export default function GathbandhanTeaser() {
           {t('subtitle')}
         </p>
 
-        <button
-          onClick={() => router.push('/gathbandhan')}
-          className="border border-maroon text-maroon font-sans text-xs uppercase tracking-[0.2em] px-14 py-5 hover:bg-maroon hover:text-bg transition-all duration-300"
+        <a
+          href={GATHBANDHAN_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-3 border border-maroon text-maroon font-sans text-xs uppercase tracking-[0.2em] px-14 py-5 hover:bg-maroon hover:text-bg transition-all duration-300"
         >
           {t('cta')} →
-        </button>
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+        </a>
 
       </div>
     </section>

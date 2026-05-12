@@ -46,11 +46,10 @@ export default function Footer() {
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
             <Image
-              src="/logo.png"
+              src="/logo-v2.png"
               alt="Sanatan AI"
               width={120}
-            height={120}
-              className=""
+              height={120}
               style={{ opacity: 0.92 }}
             />
             <div>

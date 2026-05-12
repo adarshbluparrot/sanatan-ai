@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
+import InstagramEmbed from './InstagramEmbed';
 
 // ─── Video data — add real YouTube IDs here ────────────────────────────────────
 const VIDEOS = [
@@ -186,60 +187,70 @@ function VideoCard({ video, index }: { video: typeof VIDEOS[number]; index: numb
   );
 }
 
-// ─── Photo placeholders ────────────────────────────────────────────────────────
-const PHOTO_SLOTS = [
-  { aspect: 'aspect-[3/4]',  label: 'Moment I'    },
-  { aspect: 'aspect-square', label: 'Moment II'   },
-  { aspect: 'aspect-[3/4]',  label: 'Moment III'  },
-  { aspect: 'aspect-[4/3]',  label: 'Moment IV'   },
-  { aspect: 'aspect-[3/4]',  label: 'Moment V'    },
-  { aspect: 'aspect-square', label: 'Moment VI'   },
-  { aspect: 'aspect-[4/3]',  label: 'Moment VII'  },
-  { aspect: 'aspect-[3/4]',  label: 'Moment VIII' },
-  { aspect: 'aspect-square', label: 'Moment IX'   },
+// ─── Real photos ──────────────────────────────────────────────────────────────
+const PHOTOS = [
+  { src: '/gallery/WhatsApp Image 2026-05-11 at 21.30.39.jpeg',     aspect: 'aspect-[4/3]' },
+  { src: '/gallery/WhatsApp Image 2026-05-11 at 21.30.39 (1).jpeg', aspect: 'aspect-[4/3]' },
+  { src: '/gallery/WhatsApp Image 2026-05-11 at 21.30.40.jpeg',     aspect: 'aspect-[3/4]' },
+  { src: '/gallery/WhatsApp Image 2026-05-11 at 21.30.39 (2).jpeg', aspect: 'aspect-[4/3]' },
+  { src: '/gallery/WhatsApp Image 2026-05-11 at 21.30.40 (1).jpeg', aspect: 'aspect-[4/3]' },
+  { src: '/gallery/WhatsApp Image 2026-05-11 at 21.30.41 (1).jpeg', aspect: 'aspect-[3/4]' },
 ] as const;
 
-function PhotoPlaceholder({ slot, index }: { slot: typeof PHOTO_SLOTS[number]; index: number }) {
+// ─── Lightbox ─────────────────────────────────────────────────────────────────
+function PhotoLightbox({ src, onClose }: { src: string; onClose: () => void }) {
+  useEffect(() => {
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    document.addEventListener('keydown', esc);
+    document.body.style.overflow = 'hidden';
+    return () => { document.removeEventListener('keydown', esc); document.body.style.overflow = ''; };
+  }, [onClose]);
+
   return (
-    <div
-      className="break-inside-avoid mb-3 group"
-      style={{ display: 'inline-block', width: '100%' }}
-    >
-      <div
-        className={`relative w-full overflow-hidden ${slot.aspect}`}
-        style={{
-          background: `
-            radial-gradient(ellipse 70% 60% at 50% 40%, rgba(197,155,39,0.07) 0%, transparent 65%),
-            #0D0303
-          `,
-        }}
-      >
-        {/* Subtle border */}
-        <div className="absolute inset-0 border border-gold/10 group-hover:border-gold/20 transition-colors duration-300" />
-
-        {/* Index */}
-        <span className="absolute top-3 left-3 font-display text-gold/20 text-xs tracking-widest">
-          {String(index + 1).padStart(2, '0')}
-        </span>
-
-        {/* OM watermark */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none opacity-[0.06] group-hover:opacity-[0.09] transition-opacity duration-300">
-          <span className="font-display text-gold" style={{ fontSize: '3.5rem' }}>ॐ</span>
-        </div>
-
-        {/* Add icon */}
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
-          <div className="w-8 h-8 rounded-full border border-gold/20 flex items-center justify-center group-hover:border-gold/40 transition-colors duration-300">
-            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(197,155,39,0.35)" strokeWidth="1.5" className="group-hover:stroke-gold/60 transition-colors duration-300">
-              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
-            </svg>
-          </div>
-          <span className="font-sans text-[0.5rem] uppercase tracking-[0.22em] text-gold/20 group-hover:text-gold/40 transition-colors duration-300">
-            {slot.label}
-          </span>
+    <div className="fixed inset-0 z-[200] flex items-center justify-center bg-espresso/95 backdrop-blur-sm p-4" onClick={onClose}>
+      <div className="relative max-w-4xl w-full" onClick={e => e.stopPropagation()}>
+        <button onClick={onClose} className="absolute -top-10 right-0 font-sans text-[0.65rem] uppercase tracking-widest text-white/60 hover:text-white transition-colors">
+          ✕ Close
+        </button>
+        <div className="relative w-full aspect-[4/3]">
+          <Image src={src} alt="" fill className="object-contain" sizes="(max-width: 768px) 100vw, 900px" />
         </div>
       </div>
     </div>
+  );
+}
+
+function PhotoCard({ photo }: { photo: typeof PHOTOS[number] }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      {open && <PhotoLightbox src={photo.src} onClose={() => setOpen(false)} />}
+      <div
+        className="break-inside-avoid mb-3 group cursor-pointer"
+        style={{ display: 'inline-block', width: '100%' }}
+        onClick={() => setOpen(true)}
+      >
+        <div className={`relative w-full overflow-hidden ${photo.aspect}`}>
+          <Image
+            src={photo.src}
+            alt="Om Sanatan Moment"
+            fill
+            className="object-cover object-center transition-transform duration-700 group-hover:scale-105"
+            sizes="(max-width: 768px) 100vw, 33vw"
+          />
+          {/* Hover overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-espresso/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          {/* Expand hint */}
+          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+            <div className="w-10 h-10 rounded-full border border-white/40 flex items-center justify-center bg-black/20 backdrop-blur-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.8">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </>
   );
 }
 
@@ -297,28 +308,53 @@ export default function GallerySection({ featuredTweet }: { featuredTweet?: Reac
 
         {/* ─── Photos tab ──────────────────────────────────── */}
         {tab === 'photos' && (
-          <div
-            style={{ columns: '3 220px', gap: '10px' }}
-          >
-            {PHOTO_SLOTS.map((slot, i) => (
-              <PhotoPlaceholder key={i} slot={slot} index={i} />
+          <div style={{ columns: '3 220px', gap: '10px' }}>
+            {PHOTOS.map((photo, i) => (
+              <PhotoCard key={i} photo={photo} />
             ))}
           </div>
         )}
 
         {/* ─── Posts tab ───────────────────────────────────── */}
         {tab === 'posts' && (
-          <div className="max-w-lg mx-auto">
-            <div className="flex items-center gap-3 mb-8">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" className="text-espresso/30 flex-shrink-0">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-              </svg>
-              <span className="font-sans text-[0.62rem] uppercase tracking-[0.28em] text-espresso/30">
+          <div className="max-w-5xl mx-auto">
+
+            {/* Section label */}
+            <div className="flex items-center gap-4 mb-10">
+              <div className="flex-1 h-px bg-gradient-to-r from-transparent to-gold/15" />
+              <span className="font-sans text-[0.6rem] uppercase tracking-[0.28em] text-espresso/30">
                 {t('social.firstPostLabel')}
               </span>
+              <div className="flex-1 h-px bg-gradient-to-l from-transparent to-gold/15" />
             </div>
-            <div className="[&>div]:mx-auto">
-              {featuredTweet}
+
+            {/* Side-by-side on desktop, stacked on mobile */}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-start">
+
+              {/* Tweet */}
+              <div>
+                <div className="flex items-center gap-2 mb-4">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" className="text-espresso/30">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                  </svg>
+                  <span className="font-sans text-[0.6rem] uppercase tracking-[0.22em] text-espresso/30">X · Twitter</span>
+                </div>
+                <div className="[&>div]:mx-auto">{featuredTweet}</div>
+              </div>
+
+              {/* Instagram */}
+              <div>
+                <div className="flex items-center gap-2 mb-4">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="text-espresso/30">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                  </svg>
+                  <span className="font-sans text-[0.6rem] uppercase tracking-[0.22em] text-espresso/30">Instagram</span>
+                </div>
+                <InstagramEmbed url="https://www.instagram.com/p/DYM_D69k9XK/" />
+              </div>
+
             </div>
           </div>
         )}
