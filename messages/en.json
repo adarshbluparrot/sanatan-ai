@@ -10,13 +10,14 @@
       "news": "News",
       "about": "About",
       "gathbandhan": "Gathbandhan",
-      "gallery": "Gallery"
+      "gallery": "Gallery",
+      "spiritualGuide": "Spiritual Guide"
     }
   },
   "Hero": {
     "badge": "ॐ",
     "welcomeTo": "Welcome to",
-    "brandName": "Om Sanatan AI",
+    "brandName": "ॐ Sanatan AI",
     "title": "Welcome to Sanatan AI",
     "subtitle": "A global AI-powered knowledge platform dedicated to Sanatan philosophy, culture, and spiritual wisdom.",
     "cta": "Explore Sanatan Dharma →",
@@ -203,7 +204,7 @@
         "title": "The Builder",
         "domain": "Statecraft, Commerce & Right Livelihood",
         "icon": "⚖️",
-        "desc": "Dharmic intelligence applied to the world of wealth, governance, and livelihood. Ask Artha about Chanakya's Arthashastra, the ethics of trade, principles of Dharmic leadership, building an organisation aligned with Dharma, and the right relationship between wealth and purpose.",
+        "desc": "Vedic wisdom applied to the world of wealth, governance, and livelihood. Ask Artha about Chanakya's Arthashastra, the ethics of trade, principles of Dharmic leadership, building an organisation aligned with Dharma, and the right relationship between wealth and purpose.",
         "tags": "Arthashastra · Chanakya · Niti · Commerce",
         "source": "Primary source: Arthashastra, Shukraniti"
       }
@@ -219,7 +220,7 @@
       },
       "vision": {
         "title": "Our Vision",
-        "desc": "A world where Dharmic intelligence illuminates every mind — where a child in Mumbai, a seeker in New York, and an elder in a village each find authentic guidance rooted in 5,000 years of unbroken Vedic wisdom. A civilisation renewed by its own eternal light."
+        "desc": "A world where Vedic wisdom illuminates every mind — where a child in Mumbai, a seeker in New York, and an elder in a village each find authentic guidance rooted in 5,000 years of unbroken Vedic wisdom. A civilisation renewed by its own eternal light."
       },
       "belief": {
         "title": "Our Belief",
@@ -312,30 +313,35 @@
         "name": "Shri Lokesh Sharma",
         "role": "Managing Trustee",
         "org": "Om Sanatan Trust",
+        "omSanatan": "Member — Om Sanatan",
         "bio": "Dedicated social activist championing Vasudhaiva Kutumbakam — the universal family. Bridging tradition with social transformation."
       },
       "nitin": {
         "name": "Nitin Kalra",
         "role": "Founder & CEO",
         "org": "Blu Parrot",
+        "omSanatan": "Member — Om Sanatan",
         "bio": "The technical visionary architecting Sanatan AI. Building the bridge between eternal wisdom and frontier artificial intelligence."
       },
       "suneel": {
         "name": "Suneel Babbar",
         "role": "Director & Filmmaker",
         "org": "Digital Storyteller",
+        "omSanatan": "Member — Om Sanatan",
         "bio": "Award-winning director bridging digital ecosystems with cinematic storytelling. Bringing Dharmic narratives to modern audiences."
       },
       "ashok": {
         "name": "Dr. Ashok Kumar Kainth",
         "role": "Lead Historian",
         "org": "Ramayan Research Committee",
+        "omSanatan": "Member — Om Sanatan",
         "bio": "Head of the Ramayan Research Committee. Ensuring every answer is grounded in authentic historical scholarship and scriptural accuracy."
       },
       "jitendra": {
         "name": "Mr. Jitendra Jangid",
         "role": "Chief Executive Officer",
         "org": "FMVODA · Finance & Defence",
+        "omSanatan": "Member — Om Sanatan",
         "bio": "A seasoned finance and banking leader with over two decades of experience in institutional banking, capital structuring, regulatory compliance, and strategic financial planning. As CEO of FMVODA, he spearheads defence-sector advisory, project structuring, and funding strategy — aligning institutional capital with national strategic priorities."
       }
     }
@@ -456,7 +462,7 @@
       "n1": {
         "date": "May 2026",
         "title": "Sanatan AI Officially Launches",
-        "desc": "Om Sanatan Trust and Blu Parrot announce the official launch of Sanatan AI — a voice-first, Dharmic intelligence platform bringing 5,000 years of Vedic wisdom to the modern seeker."
+        "desc": "Om Sanatan Trust and Blu Parrot announce the official launch of Sanatan AI — a voice-first, Vedic wisdom platform bringing 5,000 years of Vedic wisdom to the modern seeker."
       },
       "n2": {
         "date": "April 2026",
@@ -495,7 +501,7 @@
     "success": "ॐ Om Shanti — You are on the list. We will reach out soon."
   },
   "Footer": {
-    "tagline": "Dharmic Intelligence. Voice-First.",
+    "tagline": "Vedic Wisdom. Voice-First.",
     "copyright": "© 2026 Om Sanatan Trust. All rights reserved.",
     "links": {
       "dharma": "Dharma",
@@ -760,6 +766,45 @@
       "additional": "Additional Information / Expectations (अतिरिक्त जानकारी)",
       "additionalPh": "Any other details about yourself or your expectations that our team should know…",
       "promise": "Sanatan Gathbandhan Promise: All profiles are verified by our team. Gotra exogamy rules are strictly enforced. Kundali Guna Milan (36 Gunas) is performed by our empanelled Jyotishi. Your data is held in complete privacy and shared only with your explicit consent."
+    }
+  },
+  "SpiritualGuide": {
+    "hero": {
+      "preHeading": "The Inspiration & Spiritual Guide",
+      "title": "Pujya Shri Govind Dev Giri Ji Maharaj",
+      "designation1": "Treasurer, Shri Ram Janmabhoomi Teertha Kshetra Trust",
+      "designation2": "Founder, Maharshi Ved Vyas Pratishthan",
+      "quote": "The immortal tradition of Sanatan is not merely to be remembered; it is to be lived, illuminated, and passed on to every seeker across the world."
+    },
+    "guidingLight": {
+      "badge": "ॐ  The Foundation",
+      "title": "The Guiding Light of Our Intelligence",
+      "para1": "Sanatan AI is not merely a technological platform — it is a living expression of Pramana: the principle that authentic knowledge must emerge only from verified, sacred sources. Every answer given by this platform is rooted in authenticated scripture, cross-verified by scholars of the Ramayan Research Committee, and guided at its spiritual core by the vision of Pujya Shri Govind Dev Giri Ji Maharaj.",
+      "para2": "His Holiness has dedicated decades to ensuring that the wisdom of the Vedas, Upanishads, Puranas, and the Ramayan remains not only preserved but genuinely accessible to every soul who seeks it — without distortion, without interpolation, without compromise. Sanatan AI carries forward this sacred mandate in the digital age."
+    },
+    "stewardship": {
+      "badge": "ॐ  A Life of Service",
+      "title": "A Lifetime of Sanatan Stewardship",
+      "card1": {
+        "icon": "🛕",
+        "title": "Ram Janmabhoomi — The Sacred Restoration",
+        "desc": "As Treasurer of the Shri Ram Janmabhoomi Teertha Kshetra Trust, Pujya Maharaj has been at the helm of one of the most historic spiritual restorations of our era — the construction of Shri Ram Mandir at Ayodhya. His guidance has ensured the project remains not only an architectural marvel but a deeply spiritual endeavour aligned with Agama Shastra."
+      },
+      "card2": {
+        "icon": "📿",
+        "title": "Preservation of the Vedas — Maharshi Ved Vyas Pratishthan",
+        "desc": "As the Founder of Maharshi Ved Vyas Pratishthan, His Holiness has championed the preservation, transcription, and dissemination of Vedic literature across generations. The institution has trained thousands of scholars and ensures that oral traditions of the Vedas are protected for posterity."
+      },
+      "card3": {
+        "icon": "🌐",
+        "title": "Patron of Om Sanatan — A Global Dharmic Vision",
+        "desc": "His spiritual patronage of Om Sanatan Trust and Sanatan AI reflects his belief that technology, when guided by dharma, can become a vehicle for moksha. He envisions Sanatan AI as a bridge between ancient wisdom and the modern seeker — accessible to anyone, anywhere on the planet."
+      }
+    },
+    "closing": {
+      "line1": "Guided by his wisdom.",
+      "line2": "Built in the spirit of Seva.",
+      "cta": "Return to Home"
     }
   },
   "Gallery": {

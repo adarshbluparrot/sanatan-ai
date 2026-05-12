@@ -3,6 +3,7 @@
 import { useTranslations, useLocale } from 'next-intl';
 import { useRouter, usePathname } from '@/i18n/navigation';
 import { useEffect, useRef, useState } from 'react';
+import Link from 'next/link';
 import Image from 'next/image';
 
 const GATHBANDHAN_URL = 'https://gathbandhan.omsanatan.org';
@@ -39,7 +40,11 @@ export default function NavBar() {
   };
 
   const scrollTo = (id: string) => {
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    if (pathname === '/') {
+      document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      router.push(`/?section=${id}`);
+    }
   };
 
   return (
@@ -54,10 +59,10 @@ export default function NavBar() {
           className="flex items-center cursor-pointer border-none p-0 bg-transparent hover:scale-105 transition-transform duration-200"
         >
           <Image
-            src="/logo-v2.png"
+            src="/logo-new.png"
             alt="Sanatan AI Logo"
-            width={110}
-            height={110}
+            width={120}
+            height={120}
             className="drop-shadow-md"
             priority
           />
@@ -77,16 +82,26 @@ export default function NavBar() {
 
           <button
             onClick={() => router.push('/gallery')}
-            className="relative font-sans uppercase tracking-widest text-xs border border-gold/30 text-gold/80 px-4 py-1.5 hover:bg-gold hover:text-espresso transition-all duration-300 group"
+            className="relative text-sm text-text-primary/70 hover:text-gold transition-colors font-sans uppercase tracking-widest text-xs group"
           >
             {t('links.gallery')}
+            <span className="absolute -bottom-2 left-1/2 w-0 h-px bg-gold transition-all group-hover:w-full group-hover:left-0 duration-300"></span>
           </button>
+
+          {/* Spiritual Guide link */}
+          <Link
+            href="/spiritual-guide"
+            className="relative font-sans uppercase tracking-widest text-xs text-text-primary/70 hover:text-gold transition-colors group"
+          >
+            {t('links.spiritualGuide')}
+            <span className="absolute -bottom-2 left-1/2 w-0 h-px bg-gold transition-all group-hover:w-full group-hover:left-0 duration-300"></span>
+          </Link>
 
           {/* Gathbandhan dropdown */}
           <div ref={dropdownRef} className="relative">
             <button
               onClick={() => setDropdownOpen(v => !v)}
-              className="relative font-sans uppercase tracking-widest text-xs border border-maroon/30 text-maroon/80 px-4 py-1.5 hover:bg-maroon hover:text-white transition-all duration-300 flex items-center gap-1.5"
+              className="relative text-sm text-text-primary/70 hover:text-gold transition-colors font-sans uppercase tracking-widest text-xs flex items-center gap-1.5 group"
             >
               {t('links.gathbandhan')}
               <svg
@@ -95,6 +110,7 @@ export default function NavBar() {
               >
                 <path d="M0 2l4 4 4-4z"/>
               </svg>
+              <span className="absolute -bottom-2 left-1/2 w-0 h-px bg-gold transition-all group-hover:w-full group-hover:left-0 duration-300"></span>
             </button>
 
             {dropdownOpen && (

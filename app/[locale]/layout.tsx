@@ -4,7 +4,7 @@ import { getMessages } from 'next-intl/server';
 import '../globals.css';
 
 export const metadata: Metadata = {
-  title: 'Sanatan AI — Dharmic Intelligence',
+  title: 'Sanatan AI — Vedic Wisdom for the Modern Seeker',
   description: 'Voice-first AI rooted in Vedic wisdom. Zero hallucination. Ancient knowledge, modern form.',
 };
 

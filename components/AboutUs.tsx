@@ -95,7 +95,7 @@ export default function AboutUs() {
 
             <div className="relative z-10 grid md:grid-cols-[auto_1fr] gap-10 items-start">
               {/* Guide photo or initials */}
-              <div className="w-24 h-24 flex-shrink-0 overflow-hidden border-2 border-gold/40 relative">
+              <div className="w-56 h-64 flex-shrink-0 overflow-hidden border-2 border-gold/40 relative">
                 <GuideAvatar />
               </div>
 
@@ -144,9 +144,15 @@ export default function AboutUs() {
                 <div className="p-7 flex flex-col flex-1">
                   <h3 className="font-display text-2xl text-espresso mb-1" style={{ fontWeight: 600 }}>{name}</h3>
                   <p className="label-text text-saffron mb-1">{t(`members.${key}.role`)}</p>
-                  <p className="font-sans text-sm text-gold group-hover:text-maroon transition-colors duration-300 mb-4">
+                  <p className="font-sans text-sm text-gold group-hover:text-maroon transition-colors duration-300 mb-1">
                     {t(`members.${key}.org`)}
                   </p>
+                  {key !== 'neeraj' && (
+                    <p className="font-sans text-xs text-maroon/70 mb-4 tracking-wide">
+                      {t(`members.${key}.omSanatan`)}
+                    </p>
+                  )}
+                  {key === 'neeraj' && <div className="mb-4" />}
                   <div className="h-px w-10 bg-gold/30 group-hover:w-full group-hover:bg-maroon/25 transition-all duration-400 mb-4" />
                   <p className="font-sans text-[0.88rem] text-brown-600 leading-relaxed">
                     {t(`members.${key}.bio`)}
@@ -167,7 +173,7 @@ function GuideAvatar() {
   if (!imgError) {
     return (
       <Image
-        src="/team/guide.jpg"
+        src="/team/guide.avif"
         alt="Pujya Shri Govind Dev Giri Ji Maharaj"
         fill
         className="object-cover object-top"

@@ -46,7 +46,7 @@ export default function Footer() {
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1.5rem' }}>
             <Image
-              src="/logo-v2.png"
+              src="/logo-new.png"
               alt="Sanatan AI"
               width={120}
               height={120}
@@ -72,7 +72,7 @@ export default function Footer() {
           </div>
 
           <p style={{ color: MUTED, fontSize: '0.82rem', lineHeight: 1.8, maxWidth: '380px', marginBottom: '2rem' }}>
-            {t('tagline')} Voice-first Dharmic intelligence — rooted in five thousand years of Vedic wisdom, built for the modern seeker.
+            A global AI-powered knowledge platform dedicated to Sanatan philosophy, culture, and spiritual wisdom.
           </p>
 
           {/* Nav links */}

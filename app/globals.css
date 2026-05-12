@@ -160,3 +160,24 @@ body {
 @layer utilities {
   .text-balance { text-wrap: balance; }
 }
+
+/* ─── Hero marquee animation ────────────────────────────────── */
+@keyframes heroReveal {
+  0%   { opacity: 0; clip-path: inset(0 100% 0 0); }
+  40%  { opacity: 1; clip-path: inset(0 0% 0 0); }
+  75%  { opacity: 1; clip-path: inset(0 0% 0 0); }
+  100% { opacity: 0; clip-path: inset(0 0% 0 0); }
+}
+
+.hero-marquee-text {
+  animation: heroReveal 4s ease-in-out infinite;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* ─── Hindi navbar — slightly larger ───────────────────────── */
+:lang(hi) nav button,
+:lang(hi) nav a {
+  font-size: 112%;
+}
+

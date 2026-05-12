@@ -1,3 +1,4 @@
+import { Suspense }        from 'react';
 import NavBar             from '@/components/NavBar';
 import Hero               from '@/components/Hero';
 import SectionDivider     from '@/components/SectionDivider';
@@ -10,10 +11,12 @@ import NewsEvents         from '@/components/NewsEvents';
 import GathbandhanTeaser  from '@/components/GathbandhanTeaser';
 import WaitlistForm       from '@/components/WaitlistForm';
 import Footer             from '@/components/Footer';
+import ScrollToSection    from '@/components/ScrollToSection';
 
 export default function HomePage() {
   return (
     <main className="min-h-screen bg-bg">
+      <Suspense fallback={null}><ScrollToSection /></Suspense>
       <NavBar />
       <Hero />
       <DharmaSection />

@@ -164,11 +164,20 @@ export default function Hero() {
           </h1>
         </div>
 
+
         {/* Gold divider */}
         <div className={`${cls(3)} my-7 flex items-center gap-4 w-full max-w-sm`}>
           <div className="flex-1 h-px bg-gradient-to-r from-transparent to-gold/50" />
           <span className="font-display text-gold/70 text-base">✦</span>
           <div className="flex-1 h-px bg-gradient-to-l from-transparent to-gold/50" />
+        </div>
+
+        {/* Animated marquee text */}
+        <div className="hero-marquee-wrap overflow-hidden w-full max-w-2xl mb-6">
+          <p className="hero-marquee-text font-display text-maroon text-center"
+            style={{ fontSize: 'clamp(1.2rem, 2.8vw, 1.75rem)', fontWeight: 600, letterSpacing: '0.04em' }}>
+            राष्ट्र का गौरव सनातन
+          </p>
         </div>
 
         {/* Subtitle */}
