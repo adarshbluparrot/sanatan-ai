@@ -34,7 +34,7 @@ export default function NavBar() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 py-1 flex items-center justify-between">
-        <button onClick={() => scrollTo('hero')} className="flex items-center cursor-pointer bg-transparent border-none p-0">
+        <button onClick={() => router.push('/')} className="flex items-center cursor-pointer bg-transparent border-none p-0">
           <Image
             src="/logo.png"
             alt="Sanatan AI Logo"
@@ -56,6 +56,12 @@ export default function NavBar() {
               <span className="absolute -bottom-2 left-1/2 w-0 h-px bg-gold transition-all group-hover:w-full group-hover:left-0 duration-300"></span>
             </button>
           ))}
+          <button
+            onClick={() => router.push('/gathbandhan')}
+            className="relative font-sans uppercase tracking-widest text-xs border border-maroon/30 text-maroon/80 px-4 py-1.5 hover:bg-maroon hover:text-white transition-all duration-300 group"
+          >
+            {t('links.gathbandhan')}
+          </button>
         </div>
 
         <button

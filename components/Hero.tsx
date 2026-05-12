@@ -4,17 +4,12 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 
-const stats = [
-  { value: '5000+', label: 'Years of Wisdom' },
-  { value: '108',   label: 'Sacred Texts' },
-  { value: '6',     label: 'AI Guides' },
-] as const;
-
-const features = [
-  { sanskrit: 'संवादः', roman: 'Saṁvādaḥ', meaning: 'Interaction'       },
-  { sanskrit: 'श्रुतिः', roman: 'Śrutiḥ',   meaning: 'Sacred Knowledge'  },
-  { sanskrit: 'प्रज्ञा',  roman: 'Prajñā',   meaning: 'Intelligence'      },
-  { sanskrit: 'तत्त्वम्', roman: 'Tattvam',  meaning: 'Truth'             },
+const statsValues = ['5000+', '108', '6'] as const;
+const featuresData = [
+  { sanskrit: 'संवादः', roman: 'Saṁvādaḥ', key: 'interaction' },
+  { sanskrit: 'श्रुतिः', roman: 'Śrutiḥ',   key: 'knowledge'   },
+  { sanskrit: 'प्रज्ञा',  roman: 'Prajñā',   key: 'intelligence'},
+  { sanskrit: 'तत्त्वम्', roman: 'Tattvam',  key: 'truth'       },
 ] as const;
 
 export default function Hero() {
@@ -152,7 +147,7 @@ export default function Hero() {
               className="block font-display font-light text-espresso leading-[1.05]"
               style={{ fontSize: 'clamp(2.6rem, 6.5vw, 5.5rem)' }}
             >
-              Welcome to
+              {t('welcomeTo')}
             </span>
             <span
               className="block font-display italic font-bold leading-[0.95] mt-1"
@@ -164,7 +159,7 @@ export default function Hero() {
                 backgroundClip: 'text',
               }}
             >
-              Om Sanatan AI
+              {t('brandName')}
             </span>
           </h1>
         </div>
@@ -186,7 +181,7 @@ export default function Hero() {
 
         {/* Feature pills */}
         <div className={`${cls(4)} flex flex-wrap items-center justify-center gap-3 mt-8`}>
-          {features.map(({ sanskrit, roman, meaning }) => (
+          {featuresData.map(({ sanskrit, roman, key }) => (
             <span
               key={roman}
               className="inline-flex flex-col items-center font-sans border border-gold/25 px-5 py-2.5 bg-white/60 text-center"
@@ -195,7 +190,7 @@ export default function Hero() {
                 {sanskrit}
               </span>
               <span className="text-[0.6rem] tracking-[0.15em] text-gold/80 italic mt-0.5">{roman}</span>
-              <span className="text-[0.58rem] uppercase tracking-[0.2em] text-brown-400 mt-0.5">{meaning}</span>
+              <span className="text-[0.58rem] uppercase tracking-[0.2em] text-brown-400 mt-0.5">{t(`features.${key}`)}</span>
             </span>
           ))}
         </div>
@@ -209,7 +204,7 @@ export default function Hero() {
           >
             <span className="absolute inset-0 bg-gold translate-y-[100%] group-hover:translate-y-0 transition-transform duration-300 ease-in-out z-0" />
             <span className="relative z-10 group-hover:text-espresso transition-colors duration-300">
-              Explore Dharma →
+              {t('cta')}
             </span>
           </button>
         </div>
@@ -218,8 +213,8 @@ export default function Hero() {
         <div className={`${cls(6)} w-full max-w-2xl mt-12`}>
           <div className="w-full h-px bg-gradient-to-r from-transparent via-gold/25 to-transparent mb-8" />
           <div className="grid grid-cols-3 gap-4">
-            {stats.map(({ value, label }) => (
-              <div key={label} className="flex flex-col items-center gap-1.5">
+            {statsValues.map((value, i) => (
+              <div key={value} className="flex flex-col items-center gap-1.5">
                 <span
                   className="font-display text-maroon leading-none"
                   style={{ fontSize: 'clamp(2.8rem, 6vw, 5rem)', fontWeight: 700 }}
@@ -227,7 +222,7 @@ export default function Hero() {
                   {value}
                 </span>
                 <span className="font-sans text-[0.75rem] uppercase tracking-[0.2em] text-brown-400">
-                  {label}
+                  {t(`stats.${['years', 'texts', 'guides'][i]}`)}
                 </span>
               </div>
             ))}

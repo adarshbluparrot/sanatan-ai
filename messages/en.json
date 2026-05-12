@@ -8,15 +8,29 @@
       "mission": "Mission",
       "trust": "Trust",
       "news": "News",
-      "about": "About"
+      "about": "About",
+      "gathbandhan": "Gathbandhan"
     }
   },
   "Hero": {
-    "badge": "ॐ Dharmic Intelligence",
+    "badge": "ॐ",
+    "welcomeTo": "Welcome to",
+    "brandName": "Om Sanatan AI",
     "title": "Welcome to Sanatan AI",
     "subtitle": "A global AI-powered knowledge platform dedicated to Sanatan philosophy, culture, and spiritual wisdom.",
-    "cta": "Seek Guidance",
-    "scroll": "Scroll to explore"
+    "cta": "Explore Dharma →",
+    "scroll": "Scroll to explore",
+    "features": {
+      "interaction": "Interaction",
+      "knowledge": "Sacred Knowledge",
+      "intelligence": "Intelligence",
+      "truth": "Truth"
+    },
+    "stats": {
+      "years": "Years of Wisdom",
+      "texts": "Sacred Texts",
+      "guides": "AI Guides"
+    }
   },
   "Dharma": {
     "badge": "Foundation",
@@ -350,6 +364,24 @@
     "communityLabel": "Community Programmes",
     "programmes": "Bal Sanatan · Yuva Sanatan · Sanatan Path · Vanprasth Sanatan"
   },
+  "GathbandhanPage": {
+    "badge": "✦ Sanatan Vivah Sanskar",
+    "title": "Sanatan Gathbandhan",
+    "subtitle": "Where sacred tradition meets lifelong union. A Dharmic matchmaking platform rooted in Gotra, Kundali, and the eternal values of Sanatan.",
+    "shloka": "\"धर्मपत्नी सहधर्मचारिणी\"",
+    "shlokaMeaning": "A Dharmic spouse is one's companion in righteousness.",
+    "step1Title": "Profile Submission",
+    "step1Sub": "प्रोफ़ाइल",
+    "step1Desc": "Fill this form with your Gotra, Kundali details, family background, and Dharmic values.",
+    "step2Title": "Kundali Milan",
+    "step2Sub": "कुण्डली मिलान",
+    "step2Desc": "Our empanelled Jyotishi performs 36-Guna Ashtakoota Milan and Dosha analysis.",
+    "step3Title": "Dharmic Union",
+    "step3Sub": "विवाह संस्कार",
+    "step3Desc": "Matched families connect with full transparency, guided by Vedic tradition and Sanatan values.",
+    "formTitle": "विवाह प्रोफ़ाइल पंजीकरण",
+    "formSubtitle": "Vivah Profile Registration — Complete all sections for the best match"
+  },
   "Gathbandhan": {
     "badge": "Coming Soon",
     "title": "Sanatan Gathbandhan",
@@ -470,6 +502,166 @@
       "mission": "Mission",
       "privacy": "Privacy",
       "contact": "Contact"
+    }
+  },
+  "GathbandhanForm": {
+    "nav": {
+      "prev": "← Previous",
+      "next": "Next →",
+      "submit": "ॐ Submit Profile"
+    },
+    "success": {
+      "title": "Dhanyavaad — Thank You",
+      "subtitle": "Your Vivah profile has been received with blessings.",
+      "desc": "Our Sanatan Gathbandhan team will review your profile and connect with you shortly. May Shri Ram and Mata Sita bless this sacred union.",
+      "shloka": "\"सा भार्या या पतिव्रता\" — She is the truest wife who is devoted in dharma."
+    },
+    "steps": {
+      "s1": { "label": "परिचय", "sub": "Identity" },
+      "s2": { "label": "जन्म विवरण", "sub": "Birth Details" },
+      "s3": { "label": "कुण्डली", "sub": "Kundali & Gotra" },
+      "s4": { "label": "परिवार", "sub": "Family & Heritage" },
+      "s5": { "label": "शिक्षा", "sub": "Education & Career" },
+      "s6": { "label": "जीवनशैली", "sub": "Lifestyle & Dharma" },
+      "s7": { "label": "वर-वधु", "sub": "Preferences" }
+    },
+    "options": {
+      "charan": ["1st Charan", "2nd Charan", "3rd Charan", "4th Charan"],
+      "varna": ["ब्राह्मण (Brahmin)", "क्षत्रिय (Kshatriya)", "वैश्य (Vaishya)", "Other"],
+      "sampraday": ["वैष्णव (Vaishnava)", "शैव (Shaiva)", "शाक्त (Shakta)", "स्मार्त (Smarta)", "गाणपत्य (Ganapatya)", "Other"],
+      "deities": ["श्री राम (Shri Ram)", "श्री कृष्ण (Shri Krishna)", "शिव (Shiva)", "दुर्गा (Durga)", "लक्ष्मी (Lakshmi)", "सरस्वती (Saraswati)", "गणेश (Ganesha)", "हनुमान (Hanuman)", "विष्णु (Vishnu)", "काली (Kali)", "Other"],
+      "practices": ["ध्यान (Dhyana / Meditation)", "प्राणायाम (Pranayama)", "योग (Yoga Asanas)", "मंत्र जप (Mantra Jaap)", "पूजा (Daily Puja)", "यज्ञ (Yajna / Havan)", "भजन-कीर्तन (Bhajan / Kirtan)", "तीर्थ यात्रा (Tirtha Yatra / Pilgrimage)", "सत्संग (Satsang)", "स्वाध्याय (Svadhyaya / Scripture Study)"],
+      "education": ["High School", "Intermediate (12th)", "Diploma", "Bachelor's Degree", "Master's Degree", "M.Phil / Ph.D", "Professional (MBBS / LLB / CA / etc.)", "Other"],
+      "income": ["Below ₹3 LPA", "₹3–6 LPA", "₹6–10 LPA", "₹10–20 LPA", "₹20–50 LPA", "Above ₹50 LPA"],
+      "diet": ["Sattvic Vegetarian (सात्त्विक शाकाहारी)", "Vegetarian (शाकाहारी)", "Jain Vegetarian (जैन शाकाहारी)", "Eggetarian", "Non-Vegetarian (मांसाहारी)"],
+      "habit": ["Never", "Occasionally", "Regularly"],
+      "puja": ["Yes", "No", "Sometimes"],
+      "familyType": ["Joint Family (संयुक्त परिवार)", "Nuclear Family (एकल परिवार)"],
+      "gender": ["Var (Var — Groom)", "Vadhu (Vadhu — Bride)"]
+    },
+    "s1": {
+      "title": "परिचय — Identity",
+      "subtitle": "Begin by telling us who is registering this profile.",
+      "shloka": "विवाहः संस्कारः परमः",
+      "meaning": "Marriage is the highest of all sacraments.",
+      "genderLabel": "Registering Profile For",
+      "fullName": "Full Name (पूर्ण नाम)",
+      "mobile": "Mobile Number (मोबाइल)",
+      "email": "Email (ईमेल)",
+      "height": "Height (ऊंचाई)",
+      "fullNamePh": "As per official records",
+      "mobilePh": "+91 XXXXX XXXXX",
+      "emailPh": "your@email.com",
+      "heightPh": "e.g. 5 ft 7 in / 170 cm"
+    },
+    "s2": {
+      "title": "जन्म विवरण — Birth Details",
+      "subtitle": "These details are essential for Kundali matching and Janam Patrika preparation.",
+      "shloka": "जन्म-नक्षत्रं जीवनस्य आधारः",
+      "meaning": "The birth star is the foundation of one's life path.",
+      "dob": "Date of Birth (जन्म तिथि)",
+      "tob": "Time of Birth (जन्म समय)",
+      "tobNote": "Exact time required for Lagna calculation",
+      "pob": "Place of Birth — City (जन्म स्थान)",
+      "pobPh": "City / Village name",
+      "state": "State of Birth (जन्म राज्य)",
+      "stateDefault": "Select State",
+      "city": "Current City (वर्तमान निवास)",
+      "cityPh": "City where currently residing"
+    },
+    "s3": {
+      "title": "कुण्डली एवं गोत्र — Kundali & Gotra",
+      "subtitle": "Gotra, Rashi, and Nakshatra details for Ashtakoota Guna Milan and Dosha analysis.",
+      "shloka": "गोत्रं रक्षति वंशस्य पवित्रतां",
+      "meaning": "Gotra preserves the sacred lineage of a clan.",
+      "gotra": "Gotra (गोत्र)",
+      "gotraPh": "e.g. Bharadwaj, Kashyap, Vasishtha…",
+      "gotraNote": "Gotra exogamy rule: same gotra not permitted",
+      "kuldevi": "Kuldevi / Kuldevata (कुलदेवी)",
+      "kuldeviPh": "Family deity name & location",
+      "rashi": "Rashi — Moon Sign (राशि)",
+      "rashiDefault": "Select Rashi",
+      "nakshatra": "Nakshatra — Birth Star (नक्षत्र)",
+      "nakshatraDefault": "Select Nakshatra",
+      "charan": "Charan / Pada (चरण)",
+      "charanDefault": "Select Charan",
+      "lagna": "Lagna — Ascendant (लग्न)",
+      "lagnaDefault": "Select Lagna (if known)",
+      "manglik": "Manglik Status (मांगलिक)",
+      "note": "Kundali Dosha (Mangal, Shani, Rahu) analysis will be performed by our empanelled Jyotishi during matching. You may also upload your Janam Kundali PDF in the next step."
+    },
+    "s4": {
+      "title": "परिवार एवं वंश — Family & Heritage",
+      "subtitle": "Your cultural roots and family background help us find a truly compatible match.",
+      "shloka": "कुलं शीलं च शौचं च — वंशस्य महत्ता",
+      "meaning": "Character, purity, and lineage — these define the greatness of a family.",
+      "varna": "Varna / Caste (वर्ण)",
+      "varnaDefault": "Select Varna",
+      "jati": "Sub-caste / Jati (जाति / उपजाति)",
+      "jatiPh": "e.g. Gaur, Saraswat, Agarwal…",
+      "sampraday": "Sampraday / Sect (सम्प्रदाय)",
+      "sampradayDefault": "Select Sampraday",
+      "motherTongue": "Mother Tongue (मातृभाषा)",
+      "motherTonguePh": "e.g. Hindi, Sanskrit, Marathi, Bengali…",
+      "originState": "State / Region of Origin (मूल राज्य)",
+      "familyType": "Family Type (परिवार प्रकार)",
+      "fatherName": "Father's Name (पिता का नाम)",
+      "fatherNamePh": "Father's full name",
+      "fatherOcc": "Father's Occupation (पिता का व्यवसाय)",
+      "fatherOccPh": "e.g. Business, Service, Retired…",
+      "motherName": "Mother's Name (माता का नाम)",
+      "motherNamePh": "Mother's full name",
+      "motherOcc": "Mother's Occupation (माता का व्यवसाय)",
+      "motherOccPh": "e.g. Homemaker, Service, Business…",
+      "brothers": "Number of Brothers (भाई)",
+      "sisters": "Number of Sisters (बहनें)"
+    },
+    "s5": {
+      "title": "शिक्षा एवं वृत्ति — Education & Career",
+      "subtitle": "Vidya (knowledge) is among the highest qualities sought in a Dharmic match.",
+      "shloka": "विद्या ददाति विनयम् — Knowledge bestows humility.",
+      "meaning": "Hitopadesha",
+      "eduLevel": "Highest Education (उच्चतम शिक्षा)",
+      "eduDefault": "Select Education",
+      "fieldOfStudy": "Field of Study (अध्ययन क्षेत्र)",
+      "fieldPh": "e.g. Engineering, Medicine, Arts…",
+      "occupation": "Current Occupation (वर्तमान व्यवसाय)",
+      "occupationPh": "Job title / Business / Student…",
+      "income": "Annual Income (वार्षिक आय) — Optional",
+      "incomeDefault": "Prefer not to say"
+    },
+    "s6": {
+      "title": "जीवनशैली एवं धर्म — Lifestyle & Dharmic Values",
+      "subtitle": "Shared Dharmic values are the true foundation of a lasting Grihastha.",
+      "shloka": "धर्मे च अर्थे च कामे च मोक्षे च — चतुर्विध पुरुषार्थ",
+      "meaning": "Dharma, Artha, Kama, Moksha — the fourfold purpose of life.",
+      "diet": "Diet (आहार)",
+      "smoking": "Smoking (धूम्रपान)",
+      "drinking": "Alcohol / Drinking (मद्यपान)",
+      "habitDefault": "Select",
+      "puja": "Daily Puja Practice (नित्य पूजा)",
+      "vrat": "Vrat / Fasting Observance (व्रत)",
+      "vratPh": "e.g. Ekadashi, Navratri, Monday Vrat…",
+      "ishtaDev": "Ishta Dev / Favourite Deity (इष्टदेव)",
+      "ishtaDefault": "Select Ishta Dev",
+      "practices": "Spiritual Practices (आध्यात्मिक साधना) — Select all that apply",
+      "pilgrimages": "Pilgrimages Undertaken (तीर्थ यात्राएं)",
+      "pilgrimagesPh": "e.g. Kashi, Vrindavan, Tirupati, Kedarnath…"
+    },
+    "s7": {
+      "title": "वर-वधु अपेक्षाएं — Partner Preferences",
+      "subtitle": "Share what you seek in a Dharmic life partner. These are aspirations, not absolutes.",
+      "shloka": "अर्धांगिनी — She who completes the other half.",
+      "meaning": "The Vedic concept of a spouse as one's other half.",
+      "ageMin": "Preferred Age — Minimum (न्यूनतम आयु)",
+      "ageMax": "Preferred Age — Maximum (अधिकतम आयु)",
+      "ageMinPh": "e.g. 25",
+      "ageMaxPh": "e.g. 35",
+      "prefState": "Preferred State / Region (पसंदीदा राज्य)",
+      "prefStateDefault": "Any State / No Preference",
+      "additional": "Additional Information / Expectations (अतिरिक्त जानकारी)",
+      "additionalPh": "Any other details about yourself or your expectations that our team should know…",
+      "promise": "Sanatan Gathbandhan Promise: All profiles are verified by our team. Gotra exogamy rules are strictly enforced. Kundali Guna Milan (36 Gunas) is performed by our empanelled Jyotishi. Your data is held in complete privacy and shared only with your explicit consent."
     }
   }
 }

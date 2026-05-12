@@ -1,10 +1,12 @@
 'use client';
 
 import { useTranslations } from 'next-intl';
+import { useRouter } from '@/i18n/navigation';
 import { useReveal } from '@/hooks/useReveal';
 
 export default function GathbandhanTeaser() {
   const t = useTranslations('Gathbandhan');
+  const router = useRouter();
   const ref = useReveal();
 
   return (
@@ -23,8 +25,11 @@ export default function GathbandhanTeaser() {
           {t('subtitle')}
         </p>
 
-        <button className="border border-maroon text-maroon font-sans text-xs uppercase tracking-[0.2em] px-14 py-5 hover:bg-maroon hover:text-bg transition-all duration-300">
-          {t('cta')}
+        <button
+          onClick={() => router.push('/gathbandhan')}
+          className="border border-maroon text-maroon font-sans text-xs uppercase tracking-[0.2em] px-14 py-5 hover:bg-maroon hover:text-bg transition-all duration-300"
+        >
+          {t('cta')} →
         </button>
 
       </div>
