@@ -1,353 +1,347 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 
-// ─── Gallery data ──────────────────────────────────────────────────────────────
-const ITEMS = [
+// ─── Video data — add real YouTube IDs here ────────────────────────────────────
+const VIDEOS = [
   {
-    src: '/team/neeraj.jpeg',
-    cat: 'team',
-    name: 'Shri Neeraj Raizada',
-    role: 'President & Trustee Chairman',
-    quote: 'धर्मो रक्षति रक्षितः',
-    aspect: 'aspect-[3/4]',
+    id: '',            // ← paste YouTube video ID
+    title: 'सनातन शिलान्यास · Grand Ceremony',
+    subtitle: 'Om Sanatan Trust',
+    date: 'May 2025',
+    duration: '',
   },
   {
-    src: '/team/WhatsApp-Image-2025-08-02-at-14.02.03.jpeg',
-    cat: 'moments',
-    name: 'Sanatan Gathering',
-    role: 'Community & Mission',
-    quote: 'वसुधैव कुटुम्बकम्',
-    aspect: 'aspect-[4/3]',
+    id: '',
+    title: 'Swami Govind Dev Giri Ji · Pravachan',
+    subtitle: 'Dharmic Discourse',
+    date: 'April 2025',
+    duration: '',
   },
   {
-    src: '/team/nitin.png',
-    cat: 'team',
-    name: 'Nitin Kalra',
-    role: 'Founder & CEO, Blu Parrot',
-    quote: 'तमसो मा ज्योतिर्गमय',
-    aspect: 'aspect-[3/4]',
+    id: '',
+    title: 'Sanatan Dharma · The Eternal Path',
+    subtitle: 'Documentary',
+    date: 'March 2025',
+    duration: '',
   },
   {
-    src: '/team/ashok.jpg',
-    cat: 'team',
-    name: 'Dr. Ashok Kumar Kainth',
-    role: 'Lead Historian',
-    quote: 'सत्यमेव जयते',
-    aspect: 'aspect-[3/4]',
+    id: '',
+    title: 'Vedic Wisdom for the Modern Age',
+    subtitle: 'Special Session',
+    date: 'February 2025',
+    duration: '',
   },
   {
-    src: '/team/images.jpeg',
-    cat: 'moments',
-    name: 'Dharmic Journey',
-    role: 'Sacred Moment',
-    quote: 'यत्र योगेश्वरः कृष्णः',
-    aspect: 'aspect-square',
+    id: '',
+    title: 'Om Sanatan Sant Sammelan',
+    subtitle: 'Live Event',
+    date: 'January 2025',
+    duration: '',
   },
   {
-    src: '/team/lokesh.png',
-    cat: 'team',
-    name: 'Shri Lokesh Sharma',
-    role: 'Managing Trustee',
-    quote: 'अहिंसा परमो धर्मः',
-    aspect: 'aspect-[3/4]',
-  },
-  {
-    src: '/team/suneel.jpeg',
-    cat: 'team',
-    name: 'Suneel Babbar',
-    role: 'Director & Filmmaker',
-    quote: 'सर्वे भवन्तु सुखिनः',
-    aspect: 'aspect-[3/4]',
-  },
-  {
-    src: '/team/WhatsApp_Image_2025-05-26_at_22.58.23-removebg-preview-150x150.png',
-    cat: 'moments',
-    name: 'Om Sanatan',
-    role: 'Sacred Symbol',
-    quote: 'ॐ तत् सत्',
-    aspect: 'aspect-square',
-  },
-  {
-    src: '/team/jitendra.jpg',
-    cat: 'team',
-    name: 'Mr. Jitendra Jangid',
-    role: 'CEO, FMVODA',
-    quote: 'कर्मण्येवाधिकारस्ते',
-    aspect: 'aspect-[3/4]',
-  },
-  {
-    src: '/team/Nitin kalra.png',
-    cat: 'team',
-    name: 'Nitin Kalra',
-    role: 'Founder & CEO',
-    quote: 'ज्ञानम् परमं ध्येयम्',
-    aspect: 'aspect-[4/3]',
+    id: '',
+    title: 'Ayurveda & Dharmic Living',
+    subtitle: 'Wellness Series',
+    date: 'December 2024',
+    duration: '',
   },
 ] as const;
 
-// ─── Social links ──────────────────────────────────────────────────────────────
 const SOCIALS = [
   {
-    name: 'Instagram',
+    label: 'Instagram',
     handle: '@omsanatanai',
     href: 'https://instagram.com/omsanatanai',
-    gradient: 'linear-gradient(135deg, #405DE6 0%, #833AB4 30%, #C13584 60%, #FD1D1D 100%)',
     icon: (
-      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
       </svg>
     ),
-    stat: 'Follow',
-    cta: 'Open Instagram →',
   },
   {
-    name: 'X · Twitter',
+    label: 'X',
     handle: '@OmSanatan285553',
     href: 'https://x.com/OmSanatan285553',
-    gradient: 'linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 100%)',
     icon: (
-      <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
         <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
       </svg>
     ),
-    stat: 'Follow',
-    cta: 'Open X →',
   },
   {
-    name: 'YouTube',
-    handle: 'Om Sanatan Trust',
+    label: 'YouTube',
+    handle: '@OmSanatanTrust',
     href: 'https://youtube.com/@OmSanatanTrust',
-    gradient: 'linear-gradient(135deg, #8B1A1A 0%, #C0393A 100%)',
     icon: (
-      <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
         <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
       </svg>
     ),
-    stat: 'Subscribe',
-    cta: 'Open YouTube →',
   },
 ];
 
-type Item = typeof ITEMS[number];
+// ─── Video card ────────────────────────────────────────────────────────────────
+function VideoCard({ video, index }: { video: typeof VIDEOS[number]; index: number }) {
+  const [playing, setPlaying] = useState(false);
 
-// ─── Lightbox ─────────────────────────────────────────────────────────────────
-function Lightbox({ item, onClose }: { item: Item; onClose: () => void }) {
-  useEffect(() => {
-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
-    document.addEventListener('keydown', esc);
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.removeEventListener('keydown', esc);
-      document.body.style.overflow = '';
-    };
-  }, [onClose]);
+  const canPlay = video.id.trim() !== '';
 
   return (
-    <div
-      className="fixed inset-0 z-[200] flex items-center justify-center bg-espresso/90 backdrop-blur-sm p-4"
-      onClick={onClose}
-    >
+    <div className="group flex flex-col">
+      {/* Thumbnail / player */}
       <div
-        className="relative max-w-2xl w-full max-h-[90vh] flex flex-col"
-        onClick={e => e.stopPropagation()}
+        className="relative w-full aspect-video overflow-hidden cursor-pointer"
+        onClick={() => canPlay && setPlaying(true)}
+        style={{ background: '#0D0303' }}
       >
-        {/* Close */}
-        <button
-          onClick={onClose}
-          className="absolute -top-10 right-0 text-white/70 hover:text-white text-sm font-sans uppercase tracking-widest transition-colors"
-        >
-          ✕ Close
-        </button>
-
-        {/* Image */}
-        <div className="relative w-full overflow-hidden" style={{ maxHeight: '75vh' }}>
-          <div className={`relative w-full ${item.aspect}`}>
-            <Image
-              src={item.src}
-              alt={item.name}
-              fill
-              className="object-cover object-top"
-              sizes="(max-width: 768px) 100vw, 672px"
+        {playing && canPlay ? (
+          <iframe
+            className="absolute inset-0 w-full h-full"
+            src={`https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0`}
+            title={video.title}
+            frameBorder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+          />
+        ) : (
+          <>
+            {/* Thumbnail background */}
+            <div
+              className="absolute inset-0"
+              style={{
+                background: `
+                  radial-gradient(ellipse 70% 60% at 50% 40%, rgba(197,155,39,0.12) 0%, transparent 65%),
+                  radial-gradient(ellipse 50% 50% at 80% 80%, rgba(139,26,26,0.18) 0%, transparent 55%),
+                  #0D0303
+                `,
+              }}
             />
-          </div>
-        </div>
 
-        {/* Caption */}
-        <div className="bg-espresso/95 border border-gold/20 px-6 py-4">
-          <p className="font-display italic text-gold/80 text-xs tracking-widest mb-1">{item.quote}</p>
-          <p className="font-display text-white text-lg leading-tight">{item.name}</p>
-          <p className="font-sans text-white/50 text-xs uppercase tracking-widest mt-1">{item.role}</p>
+            {/* OM watermark */}
+            <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none opacity-[0.07]">
+              <span className="font-display text-gold" style={{ fontSize: '5rem' }}>ॐ</span>
+            </div>
+
+            {/* Index number */}
+            <div className="absolute top-3 left-3">
+              <span className="font-display text-gold/30 text-xs tracking-widest">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+            </div>
+
+            {/* Duration badge */}
+            {video.duration && (
+              <div className="absolute bottom-3 right-3 bg-black/70 px-1.5 py-0.5">
+                <span className="font-sans text-white text-[0.6rem]">{video.duration}</span>
+              </div>
+            )}
+
+            {/* Play button */}
+            <div className={`absolute inset-0 flex items-center justify-center transition-all duration-300 ${canPlay ? 'group-hover:scale-110' : ''}`}>
+              {canPlay ? (
+                <div className="w-12 h-12 rounded-full border border-gold/50 bg-maroon/80 flex items-center justify-center backdrop-blur-sm group-hover:bg-maroon transition-colors">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="white" className="ml-1">
+                    <polygon points="5,3 19,12 5,21"/>
+                  </svg>
+                </div>
+              ) : (
+                <div className="flex flex-col items-center gap-2 opacity-40">
+                  <div className="w-10 h-10 rounded-full border border-gold/30 flex items-center justify-center">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(197,155,39,0.7)" strokeWidth="1.5">
+                      <rect x="3" y="3" width="18" height="18" rx="2"/>
+                      <line x1="12" y1="8" x2="12" y2="16"/>
+                      <line x1="8" y1="12" x2="16" y2="12"/>
+                    </svg>
+                  </div>
+                  <span className="font-sans text-[0.55rem] uppercase tracking-widest text-gold/40">Coming soon</span>
+                </div>
+              )}
+            </div>
+
+            {/* Hover shimmer */}
+            {canPlay && (
+              <div className="absolute inset-0 bg-gradient-to-t from-maroon/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+            )}
+          </>
+        )}
+      </div>
+
+      {/* Meta */}
+      <div className="pt-3 pb-1 px-0.5">
+        <p className="font-display text-espresso text-sm leading-snug line-clamp-2 group-hover:text-maroon transition-colors duration-200">
+          {video.title}
+        </p>
+        <div className="flex items-center gap-2 mt-1.5">
+          <span className="font-sans text-[0.6rem] uppercase tracking-widest text-brown-400">{video.subtitle}</span>
+          <span className="text-gold/30 text-[0.5rem]">·</span>
+          <span className="font-sans text-[0.6rem] text-brown-400/70">{video.date}</span>
         </div>
       </div>
     </div>
   );
 }
 
-// ─── Main component ────────────────────────────────────────────────────────────
+// ─── Photo placeholders ────────────────────────────────────────────────────────
+const PHOTO_SLOTS = [
+  { aspect: 'aspect-[3/4]',  label: 'Moment I'    },
+  { aspect: 'aspect-square', label: 'Moment II'   },
+  { aspect: 'aspect-[3/4]',  label: 'Moment III'  },
+  { aspect: 'aspect-[4/3]',  label: 'Moment IV'   },
+  { aspect: 'aspect-[3/4]',  label: 'Moment V'    },
+  { aspect: 'aspect-square', label: 'Moment VI'   },
+  { aspect: 'aspect-[4/3]',  label: 'Moment VII'  },
+  { aspect: 'aspect-[3/4]',  label: 'Moment VIII' },
+  { aspect: 'aspect-square', label: 'Moment IX'   },
+] as const;
+
+function PhotoPlaceholder({ slot, index }: { slot: typeof PHOTO_SLOTS[number]; index: number }) {
+  return (
+    <div
+      className="break-inside-avoid mb-3 group"
+      style={{ display: 'inline-block', width: '100%' }}
+    >
+      <div
+        className={`relative w-full overflow-hidden ${slot.aspect}`}
+        style={{
+          background: `
+            radial-gradient(ellipse 70% 60% at 50% 40%, rgba(197,155,39,0.07) 0%, transparent 65%),
+            #0D0303
+          `,
+        }}
+      >
+        {/* Subtle border */}
+        <div className="absolute inset-0 border border-gold/10 group-hover:border-gold/20 transition-colors duration-300" />
+
+        {/* Index */}
+        <span className="absolute top-3 left-3 font-display text-gold/20 text-xs tracking-widest">
+          {String(index + 1).padStart(2, '0')}
+        </span>
+
+        {/* OM watermark */}
+        <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none opacity-[0.06] group-hover:opacity-[0.09] transition-opacity duration-300">
+          <span className="font-display text-gold" style={{ fontSize: '3.5rem' }}>ॐ</span>
+        </div>
+
+        {/* Add icon */}
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2">
+          <div className="w-8 h-8 rounded-full border border-gold/20 flex items-center justify-center group-hover:border-gold/40 transition-colors duration-300">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="rgba(197,155,39,0.35)" strokeWidth="1.5" className="group-hover:stroke-gold/60 transition-colors duration-300">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </div>
+          <span className="font-sans text-[0.5rem] uppercase tracking-[0.22em] text-gold/20 group-hover:text-gold/40 transition-colors duration-300">
+            {slot.label}
+          </span>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ─── Main ──────────────────────────────────────────────────────────────────────
 export default function GallerySection({ featuredTweet }: { featuredTweet?: React.ReactNode }) {
   const t = useTranslations('Gallery');
-  const [active, setActive] = useState<'all' | 'team' | 'moments'>('all');
-  const [lightbox, setLightbox] = useState<Item | null>(null);
-
-  const filtered = active === 'all' ? ITEMS : ITEMS.filter(i => i.cat === active);
+  const [tab, setTab] = useState<'videos' | 'photos' | 'posts'>('videos');
 
   return (
-    <>
-      {lightbox && <Lightbox item={lightbox} onClose={() => setLightbox(null)} />}
+    <section className="py-12 px-4 md:px-8">
+      <div className="max-w-6xl mx-auto">
 
-      <section className="py-16 px-4 md:px-8">
-        <div className="max-w-7xl mx-auto">
+        {/* ─── Tab bar ─────────────────────────────────────── */}
+        <div className="flex items-center gap-0 border-b border-gold/15 mb-10">
+          {(['videos', 'photos', 'posts'] as const).map(t2 => (
+            <button
+              key={t2}
+              onClick={() => setTab(t2)}
+              className={`font-sans text-[0.65rem] uppercase tracking-[0.22em] px-6 py-3 border-b-2 transition-all duration-200 -mb-px ${
+                tab === t2
+                  ? 'border-maroon text-maroon'
+                  : 'border-transparent text-brown-400 hover:text-espresso'
+              }`}
+            >
+              {t(`tabs.${t2}`)}
+            </button>
+          ))}
+        </div>
 
-          {/* ─── Filter tabs ─────────────────────────────────── */}
-          <div className="flex items-center justify-center gap-2 mb-12">
-            {(['all', 'team', 'moments'] as const).map(tab => (
-              <button
-                key={tab}
-                onClick={() => setActive(tab)}
-                className={`font-sans text-[0.65rem] uppercase tracking-[0.22em] px-6 py-2.5 border transition-all duration-300 ${
-                  active === tab
-                    ? 'border-gold bg-gold/10 text-gold'
-                    : 'border-gold/20 text-brown-400 hover:border-gold/50 hover:text-espresso'
-                }`}
-              >
-                {t(`tabs.${tab}`)}
-              </button>
-            ))}
-          </div>
-
-          {/* ─── Masonry grid ────────────────────────────────── */}
-          <div
-            style={{
-              columns: '3 280px',
-              gap: '12px',
-            }}
-          >
-            {filtered.map((item, i) => (
-              <div
-                key={item.src + i}
-                className="break-inside-avoid mb-3 group relative overflow-hidden cursor-pointer"
-                style={{ display: 'inline-block', width: '100%' }}
-                onClick={() => setLightbox(item)}
-              >
-                {/* Image */}
-                <div className={`relative w-full overflow-hidden ${item.aspect}`}>
-                  <Image
-                    src={item.src}
-                    alt={item.name}
-                    fill
-                    className="object-cover object-top transition-transform duration-700 group-hover:scale-105"
-                    sizes="(max-width: 768px) 100vw, 33vw"
-                  />
-
-                  {/* Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-espresso/90 via-espresso/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-400" />
-
-                  {/* Category pill */}
-                  <div className="absolute top-3 left-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <span className="font-sans text-[0.55rem] uppercase tracking-[0.2em] text-white bg-maroon/80 px-2.5 py-1">
-                      {item.cat}
-                    </span>
-                  </div>
-
-                  {/* Expand icon */}
-                  <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                    <span className="text-white/80 text-xs">⊕</span>
-                  </div>
-
-                  {/* Bottom caption */}
-                  <div className="absolute bottom-0 left-0 right-0 px-4 py-4 translate-y-3 group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-400">
-                    <p className="font-display italic text-gold/90 text-[0.65rem] tracking-wider mb-1">{item.quote}</p>
-                    <p className="font-display text-white text-base leading-tight">{item.name}</p>
-                    <p className="font-sans text-white/60 text-[0.6rem] uppercase tracking-widest mt-0.5">{item.role}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* ─── Featured Tweet ──────────────────────────────── */}
-          <div className="mt-20 mb-4">
-            <div className="flex items-center gap-4 mb-10">
-              <div className="flex-1 h-px bg-gradient-to-r from-transparent to-gold/20" />
-              <span className="font-sans text-[0.62rem] uppercase tracking-[0.28em] text-gold/60">
-                {t('social.firstPost')}
-              </span>
-              <div className="flex-1 h-px bg-gradient-to-l from-transparent to-gold/20" />
+        {/* ─── Videos tab ──────────────────────────────────── */}
+        {tab === 'videos' && (
+          <div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-10">
+              {VIDEOS.map((v, i) => (
+                <VideoCard key={i} video={v} index={i} />
+              ))}
             </div>
 
-            <div className="flex flex-col items-center gap-2">
-              {/* "Our first post on X" label */}
-              <div className="flex items-center gap-2 mb-2">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="text-espresso/70">
-                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            {/* Channel link */}
+            <div className="mt-12 flex justify-center">
+              <a
+                href="https://youtube.com/@OmSanatanTrust"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-3 font-sans text-[0.68rem] uppercase tracking-[0.22em] text-maroon/70 border border-maroon/20 px-7 py-3 hover:bg-maroon hover:text-white hover:border-maroon transition-all duration-300"
+              >
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
                 </svg>
-                <span className="font-sans text-[0.65rem] uppercase tracking-[0.22em] text-espresso/50">
-                  {t('social.firstPostLabel')}
-                </span>
-              </div>
+                {t('channel.viewAll')}
+              </a>
+            </div>
+          </div>
+        )}
 
-              {/* Tweet embed — injected as server-rendered ReactNode */}
+        {/* ─── Photos tab ──────────────────────────────────── */}
+        {tab === 'photos' && (
+          <div
+            style={{ columns: '3 220px', gap: '10px' }}
+          >
+            {PHOTO_SLOTS.map((slot, i) => (
+              <PhotoPlaceholder key={i} slot={slot} index={i} />
+            ))}
+          </div>
+        )}
+
+        {/* ─── Posts tab ───────────────────────────────────── */}
+        {tab === 'posts' && (
+          <div className="max-w-lg mx-auto">
+            <div className="flex items-center gap-3 mb-8">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" className="text-espresso/30 flex-shrink-0">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+              <span className="font-sans text-[0.62rem] uppercase tracking-[0.28em] text-espresso/30">
+                {t('social.firstPostLabel')}
+              </span>
+            </div>
+            <div className="[&>div]:mx-auto">
               {featuredTweet}
             </div>
           </div>
+        )}
 
-          {/* ─── Divider ─────────────────────────────────────── */}
-          <div className="flex items-center gap-4 my-16">
-            <div className="flex-1 h-px bg-gradient-to-r from-transparent to-gold/20" />
-            <span className="font-display text-gold/40 text-xl">ॐ</span>
-            <div className="flex-1 h-px bg-gradient-to-l from-transparent to-gold/20" />
-          </div>
-
-          {/* ─── Social connect cards ─────────────────────────── */}
-          <div className="text-center mb-10">
-            <p className="font-sans text-[0.65rem] uppercase tracking-[0.3em] text-gold/60 mb-2">
-              {t('social.eyebrow')}
-            </p>
-            <h2
-              className="font-display text-espresso leading-tight"
-              style={{ fontSize: 'clamp(1.8rem, 4vw, 3rem)' }}
+        {/* ─── Minimal social strip ────────────────────────── */}
+        <div className="mt-16 pt-8 border-t border-gold/10 flex items-center justify-center gap-8">
+          {SOCIALS.map(s => (
+            <a
+              key={s.label}
+              href={s.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 text-brown-400/60 hover:text-espresso transition-colors duration-200"
             >
-              {t('social.heading')}
-            </h2>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-5">
-            {SOCIALS.map(s => (
-              <a
-                key={s.name}
-                href={s.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group relative overflow-hidden block"
-                style={{ textDecoration: 'none' }}
-              >
-                {/* Gradient bg card */}
-                <div
-                  className="relative p-8 flex flex-col items-center text-center gap-4 transition-transform duration-300 group-hover:-translate-y-1"
-                  style={{ background: s.gradient }}
-                >
-                  {/* Corner ornament */}
-                  <span className="absolute top-0 left-0 w-8 h-8 border-t border-l border-white/20" />
-                  <span className="absolute bottom-0 right-0 w-8 h-8 border-b border-r border-white/20" />
-
-                  <div className="text-white opacity-90">{s.icon}</div>
-                  <div>
-                    <p className="font-sans text-[0.6rem] uppercase tracking-[0.25em] text-white/60 mb-1">{s.name}</p>
-                    <p className="font-display text-white text-lg font-semibold leading-tight">{s.handle}</p>
-                  </div>
-                  <span className="font-sans text-[0.65rem] uppercase tracking-[0.2em] text-white/70 border border-white/30 px-4 py-1.5 group-hover:bg-white/10 transition-colors">
-                    {s.cta}
-                  </span>
-                </div>
-              </a>
-            ))}
-          </div>
-
+              {s.icon}
+              <span className="font-sans text-[0.6rem] uppercase tracking-[0.18em] hidden sm:inline">
+                {s.handle}
+              </span>
+            </a>
+          ))}
         </div>
-      </section>
-    </>
+
+      </div>
+    </section>
   );
 }

@@ -767,15 +767,21 @@
     "title": "Through Our Lens",
     "subtitle": "People, purpose, and the timeless mission — every frame a reflection of Dharma in motion.",
     "tabs": {
-      "all": "All",
-      "team": "Team",
-      "moments": "Moments"
+      "videos": "Videos",
+      "posts": "Posts",
+      "photos": "Photos"
     },
     "social": {
-      "eyebrow": "Stay Connected",
-      "heading": "Follow Our Journey",
       "firstPost": "First Post on X",
-      "firstPostLabel": "Our first tweet"
+      "firstPostLabel": "Our first tweet",
+      "eyebrow": "Stay Connected",
+      "heading": "Follow Our Journey"
+    },
+    "channel": {
+      "label": "Official Channel",
+      "subscribe": "Subscribe",
+      "follow": "Follow on X",
+      "viewAll": "View all on YouTube"
     }
   }
 }
