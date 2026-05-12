@@ -773,7 +773,9 @@
     },
     "social": {
       "eyebrow": "Stay Connected",
-      "heading": "Follow Our Journey"
+      "heading": "Follow Our Journey",
+      "firstPost": "First Post on X",
+      "firstPostLabel": "Our first tweet"
     }
   }
 }

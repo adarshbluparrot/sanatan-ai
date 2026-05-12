@@ -105,8 +105,8 @@ const SOCIALS = [
   },
   {
     name: 'X · Twitter',
-    handle: '@OmSanatanTrust',
-    href: 'https://twitter.com/OmSanatanTrust',
+    handle: '@OmSanatan285553',
+    href: 'https://x.com/OmSanatan285553',
     gradient: 'linear-gradient(135deg, #0f0f0f 0%, #1a1a2e 100%)',
     icon: (
       <svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor">
@@ -187,7 +187,7 @@ function Lightbox({ item, onClose }: { item: Item; onClose: () => void }) {
 }
 
 // ─── Main component ────────────────────────────────────────────────────────────
-export default function GallerySection() {
+export default function GallerySection({ featuredTweet }: { featuredTweet?: React.ReactNode }) {
   const t = useTranslations('Gallery');
   const [active, setActive] = useState<'all' | 'team' | 'moments'>('all');
   const [lightbox, setLightbox] = useState<Item | null>(null);
@@ -268,8 +268,34 @@ export default function GallerySection() {
             ))}
           </div>
 
+          {/* ─── Featured Tweet ──────────────────────────────── */}
+          <div className="mt-20 mb-4">
+            <div className="flex items-center gap-4 mb-10">
+              <div className="flex-1 h-px bg-gradient-to-r from-transparent to-gold/20" />
+              <span className="font-sans text-[0.62rem] uppercase tracking-[0.28em] text-gold/60">
+                {t('social.firstPost')}
+              </span>
+              <div className="flex-1 h-px bg-gradient-to-l from-transparent to-gold/20" />
+            </div>
+
+            <div className="flex flex-col items-center gap-2">
+              {/* "Our first post on X" label */}
+              <div className="flex items-center gap-2 mb-2">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" className="text-espresso/70">
+                  <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+                <span className="font-sans text-[0.65rem] uppercase tracking-[0.22em] text-espresso/50">
+                  {t('social.firstPostLabel')}
+                </span>
+              </div>
+
+              {/* Tweet embed — injected as server-rendered ReactNode */}
+              {featuredTweet}
+            </div>
+          </div>
+
           {/* ─── Divider ─────────────────────────────────────── */}
-          <div className="flex items-center gap-4 my-20">
+          <div className="flex items-center gap-4 my-16">
             <div className="flex-1 h-px bg-gradient-to-r from-transparent to-gold/20" />
             <span className="font-display text-gold/40 text-xl">ॐ</span>
             <div className="flex-1 h-px bg-gradient-to-l from-transparent to-gold/20" />

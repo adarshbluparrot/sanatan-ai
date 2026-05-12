@@ -2,6 +2,7 @@ import { getTranslations } from 'next-intl/server';
 import NavBar from '@/components/NavBar';
 import Footer from '@/components/Footer';
 import GallerySection from '@/components/GallerySection';
+import TweetEmbed from '@/components/TweetEmbed';
 
 export default async function GalleryPage() {
   const t = await getTranslations('Gallery');
@@ -53,7 +54,7 @@ export default async function GalleryPage() {
       </div>
 
       {/* ─── Gallery ─────────────────────────────────────────────── */}
-      <GallerySection />
+      <GallerySection featuredTweet={<TweetEmbed id="2053856171468165438" />} />
 
       <Footer />
     </main>
