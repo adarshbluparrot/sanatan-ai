@@ -9,7 +9,8 @@
       "trust": "Trust",
       "news": "News",
       "about": "About",
-      "gathbandhan": "Gathbandhan"
+      "gathbandhan": "Gathbandhan",
+      "gallery": "Gallery"
     }
   },
   "Hero": {
@@ -517,27 +518,124 @@
       "shloka": "\"सा भार्या या पतिव्रता\" — She is the truest wife who is devoted in dharma."
     },
     "steps": {
-      "s1": { "label": "परिचय", "sub": "Identity" },
-      "s2": { "label": "जन्म विवरण", "sub": "Birth Details" },
-      "s3": { "label": "कुण्डली", "sub": "Kundali & Gotra" },
-      "s4": { "label": "परिवार", "sub": "Family & Heritage" },
-      "s5": { "label": "शिक्षा", "sub": "Education & Career" },
-      "s6": { "label": "जीवनशैली", "sub": "Lifestyle & Dharma" },
-      "s7": { "label": "वर-वधु", "sub": "Preferences" }
+      "s1": {
+        "label": "परिचय",
+        "sub": "Identity"
+      },
+      "s2": {
+        "label": "जन्म विवरण",
+        "sub": "Birth Details"
+      },
+      "s3": {
+        "label": "कुण्डली",
+        "sub": "Kundali & Gotra"
+      },
+      "s4": {
+        "label": "परिवार",
+        "sub": "Family & Heritage"
+      },
+      "s5": {
+        "label": "शिक्षा",
+        "sub": "Education & Career"
+      },
+      "s6": {
+        "label": "जीवनशैली",
+        "sub": "Lifestyle & Dharma"
+      },
+      "s7": {
+        "label": "वर-वधु",
+        "sub": "Preferences"
+      }
     },
     "options": {
-      "charan": ["1st Charan", "2nd Charan", "3rd Charan", "4th Charan"],
-      "varna": ["ब्राह्मण (Brahmin)", "क्षत्रिय (Kshatriya)", "वैश्य (Vaishya)", "Other"],
-      "sampraday": ["वैष्णव (Vaishnava)", "शैव (Shaiva)", "शाक्त (Shakta)", "स्मार्त (Smarta)", "गाणपत्य (Ganapatya)", "Other"],
-      "deities": ["श्री राम (Shri Ram)", "श्री कृष्ण (Shri Krishna)", "शिव (Shiva)", "दुर्गा (Durga)", "लक्ष्मी (Lakshmi)", "सरस्वती (Saraswati)", "गणेश (Ganesha)", "हनुमान (Hanuman)", "विष्णु (Vishnu)", "काली (Kali)", "Other"],
-      "practices": ["ध्यान (Dhyana / Meditation)", "प्राणायाम (Pranayama)", "योग (Yoga Asanas)", "मंत्र जप (Mantra Jaap)", "पूजा (Daily Puja)", "यज्ञ (Yajna / Havan)", "भजन-कीर्तन (Bhajan / Kirtan)", "तीर्थ यात्रा (Tirtha Yatra / Pilgrimage)", "सत्संग (Satsang)", "स्वाध्याय (Svadhyaya / Scripture Study)"],
-      "education": ["High School", "Intermediate (12th)", "Diploma", "Bachelor's Degree", "Master's Degree", "M.Phil / Ph.D", "Professional (MBBS / LLB / CA / etc.)", "Other"],
-      "income": ["Below ₹3 LPA", "₹3–6 LPA", "₹6–10 LPA", "₹10–20 LPA", "₹20–50 LPA", "Above ₹50 LPA"],
-      "diet": ["Sattvic Vegetarian (सात्त्विक शाकाहारी)", "Vegetarian (शाकाहारी)", "Jain Vegetarian (जैन शाकाहारी)", "Eggetarian", "Non-Vegetarian (मांसाहारी)"],
-      "habit": ["Never", "Occasionally", "Regularly"],
-      "puja": ["Yes", "No", "Sometimes"],
-      "familyType": ["Joint Family (संयुक्त परिवार)", "Nuclear Family (एकल परिवार)"],
-      "gender": ["Var (Var — Groom)", "Vadhu (Vadhu — Bride)"]
+      "charan": [
+        "1st Charan",
+        "2nd Charan",
+        "3rd Charan",
+        "4th Charan"
+      ],
+      "varna": [
+        "ब्राह्मण (Brahmin)",
+        "क्षत्रिय (Kshatriya)",
+        "वैश्य (Vaishya)",
+        "Other"
+      ],
+      "sampraday": [
+        "वैष्णव (Vaishnava)",
+        "शैव (Shaiva)",
+        "शाक्त (Shakta)",
+        "स्मार्त (Smarta)",
+        "गाणपत्य (Ganapatya)",
+        "Other"
+      ],
+      "deities": [
+        "श्री राम (Shri Ram)",
+        "श्री कृष्ण (Shri Krishna)",
+        "शिव (Shiva)",
+        "दुर्गा (Durga)",
+        "लक्ष्मी (Lakshmi)",
+        "सरस्वती (Saraswati)",
+        "गणेश (Ganesha)",
+        "हनुमान (Hanuman)",
+        "विष्णु (Vishnu)",
+        "काली (Kali)",
+        "Other"
+      ],
+      "practices": [
+        "ध्यान (Dhyana / Meditation)",
+        "प्राणायाम (Pranayama)",
+        "योग (Yoga Asanas)",
+        "मंत्र जप (Mantra Jaap)",
+        "पूजा (Daily Puja)",
+        "यज्ञ (Yajna / Havan)",
+        "भजन-कीर्तन (Bhajan / Kirtan)",
+        "तीर्थ यात्रा (Tirtha Yatra / Pilgrimage)",
+        "सत्संग (Satsang)",
+        "स्वाध्याय (Svadhyaya / Scripture Study)"
+      ],
+      "education": [
+        "High School",
+        "Intermediate (12th)",
+        "Diploma",
+        "Bachelor's Degree",
+        "Master's Degree",
+        "M.Phil / Ph.D",
+        "Professional (MBBS / LLB / CA / etc.)",
+        "Other"
+      ],
+      "income": [
+        "Below ₹3 LPA",
+        "₹3–6 LPA",
+        "₹6–10 LPA",
+        "₹10–20 LPA",
+        "₹20–50 LPA",
+        "Above ₹50 LPA"
+      ],
+      "diet": [
+        "Sattvic Vegetarian (सात्त्विक शाकाहारी)",
+        "Vegetarian (शाकाहारी)",
+        "Jain Vegetarian (जैन शाकाहारी)",
+        "Eggetarian",
+        "Non-Vegetarian (मांसाहारी)"
+      ],
+      "habit": [
+        "Never",
+        "Occasionally",
+        "Regularly"
+      ],
+      "puja": [
+        "Yes",
+        "No",
+        "Sometimes"
+      ],
+      "familyType": [
+        "Joint Family (संयुक्त परिवार)",
+        "Nuclear Family (एकल परिवार)"
+      ],
+      "gender": [
+        "Var (Var — Groom)",
+        "Vadhu (Vadhu — Bride)"
+      ]
     },
     "s1": {
       "title": "परिचय — Identity",
@@ -662,6 +760,20 @@
       "additional": "Additional Information / Expectations (अतिरिक्त जानकारी)",
       "additionalPh": "Any other details about yourself or your expectations that our team should know…",
       "promise": "Sanatan Gathbandhan Promise: All profiles are verified by our team. Gotra exogamy rules are strictly enforced. Kundali Guna Milan (36 Gunas) is performed by our empanelled Jyotishi. Your data is held in complete privacy and shared only with your explicit consent."
+    }
+  },
+  "Gallery": {
+    "badge": "ॐ  Our Story",
+    "title": "Through Our Lens",
+    "subtitle": "People, purpose, and the timeless mission — every frame a reflection of Dharma in motion.",
+    "tabs": {
+      "all": "All",
+      "team": "Team",
+      "moments": "Moments"
+    },
+    "social": {
+      "eyebrow": "Stay Connected",
+      "heading": "Follow Our Journey"
     }
   }
 }

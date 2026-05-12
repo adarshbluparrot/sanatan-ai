@@ -57,6 +57,12 @@ export default function NavBar() {
             </button>
           ))}
           <button
+            onClick={() => router.push('/gallery')}
+            className="relative font-sans uppercase tracking-widest text-xs border border-gold/30 text-gold/80 px-4 py-1.5 hover:bg-gold hover:text-espresso transition-all duration-300 group"
+          >
+            {t('links.gallery')}
+          </button>
+          <button
             onClick={() => router.push('/gathbandhan')}
             className="relative font-sans uppercase tracking-widest text-xs border border-maroon/30 text-maroon/80 px-4 py-1.5 hover:bg-maroon hover:text-white transition-all duration-300 group"
           >
