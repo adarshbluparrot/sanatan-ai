@@ -1,56 +1,129 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Om Sanatan AI
+
+A culturally rich, dharma-inspired AI platform built with Next.js 14 App Router, `next-intl` for EN/HI bilingual support, and Tailwind CSS with custom Sanatana design tokens.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) to see the app.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project Structure
 
-## Learn More
+```
+app/
+  [locale]/          # All pages under EN/HI locale routing (next-intl)
+    page.tsx         # Homepage
+    gathbandhan/     # Sanatan Gathbandhan matrimonial registration
+    dharma/
+    avatars/
+    ...
+components/
+  NavBar.tsx         # Top nav with locale switcher + Gathbandhan link
+  GathbandhanForm.tsx  # 7-step bilingual Hindu matrimonial form
+  Hero.tsx           # Landing hero section
+  ...
+messages/
+  en.json            # English translations
+  hi.json            # Hindi translations
+```
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Features
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Bilingual (EN/HI)**: All content driven by `next-intl`. Switch languages from the navbar.
+- **Sanatan Gathbandhan**: Full matrimonial registration form — 7 steps covering personal info, Gotra, Nakshatra, Rashi, Manglik status, Kuldevi, Lagna, Varna, Sampraday, Ishta Dev, spiritual practices, family background, horoscope upload, and more.
+- **Voice AI**: Integrated Vapi-powered dharmic voice assistant (Gyana).
+- **Admin panel**: `/admin` for content management.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
 
 ## Deploy on Netlify
 
-This project includes `netlify.toml` for Netlify builds:
+### Requirements
+
+This project uses Next.js 14 App Router with server components and `next-intl` middleware. Netlify requires the **`@netlify/plugin-nextjs`** plugin to correctly handle:
+- Server-rendered routes (`ƒ` dynamic routes)
+- Next.js middleware (used by `next-intl` for locale detection)
+- App Router edge/server functions
+
+### Fix for Deployment Errors
+
+The most common Netlify deployment failure is missing the Next.js plugin. The `netlify.toml` in this repo already includes the fix:
 
 ```toml
 [build]
   command = "npm run build"
   publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "20"
+  NEXT_TELEMETRY_DISABLED = "1"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
 ```
 
-No environment variables are required for the public website. The voice assistant uses demo mode when Vapi keys are not configured.
+And `package.json` includes the plugin as a devDependency:
 
-Optional environment variables for later:
+```json
+"devDependencies": {
+  "@netlify/plugin-nextjs": "^5.x.x"
+}
+```
 
-- `ADMIN_PASSWORD` for the admin content API.
-- `NEXT_PUBLIC_VAPI_PUBLIC_KEY` and `NEXT_PUBLIC_VAPI_GYANA_ID` for the live voice assistant.
-- `BLOB_READ_WRITE_TOKEN` if you want admin content edits to persist through Vercel Blob.
+### Steps to Deploy on Netlify
 
-Netlify supports modern Next.js App Router projects through its OpenNext adapter, so no pinned Netlify Next.js plugin is required.
+1. Push repo to GitHub.
+2. In Netlify → **Add new site** → **Import from Git** → select the repo.
+3. Build settings are auto-detected from `netlify.toml` — no manual changes needed.
+4. Set any optional environment variables (see below).
+5. Deploy.
+
+### Environment Variables
+
+No environment variables are required for the public-facing website.
+
+Optional variables for full functionality:
+
+| Variable | Purpose |
+|----------|---------|
+| `NEXT_PUBLIC_VAPI_PUBLIC_KEY` | Live Vapi voice assistant public key |
+| `NEXT_PUBLIC_VAPI_GYANA_ID` | Vapi assistant ID for Gyana voice agent |
+| `ADMIN_PASSWORD` | Password for the `/admin` content API |
+| `BLOB_READ_WRITE_TOKEN` | Vercel Blob token for persisting admin edits |
+
+Without these, the site runs in demo mode (voice assistant is silent, admin edits are in-memory only).
+
+---
+
+## Deploy on Vercel
+
+The easiest deployment for Next.js. Zero config needed — just connect the GitHub repo on [vercel.com](https://vercel.com/new).
+
+---
+
+## Local Build Check
+
+Before pushing, verify the build is clean:
+
+```bash
+npm run build
+```
+
+All routes should compile without TypeScript errors. The output should show `ƒ` (dynamic/server) routes for all `[locale]/*` paths.
+
+---
+
+## i18n Notes
+
+- Translation files: `messages/en.json` and `messages/hi.json`
+- Adding a new translatable string: add the key to **both** JSON files
+- Arrays (dropdown options) use `t.raw('key')` in components
+- Server components use `getTranslations` from `next-intl/server`; client components use `useTranslations`
